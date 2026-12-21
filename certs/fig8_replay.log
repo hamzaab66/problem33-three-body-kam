@@ -1,0 +1,76 @@
+============================================================================
+RIGOROUS FLINT/Arb KAM STABILITY PROOF: Figure-8-replay
+  Symmetry k = 2 (EXACT CHOREOGRAPHY, T = 6*tau), prec = 320 bits, Taylor order = 28, threads = 4
+  Initial guess: vx = 0.347116888119, vy = 0.532724945388, tau = 1.054318997154
+============================================================================
+[Phase 0] Adaptive dyadic partition on [0, tau]: M = 6 segments (multiple-shooting dim = 33)
+[Phase 1A] High-precision midpoint multiple-shooting Newton refinement...
+  Newton iter  0: ||F||_inf = 9.116e-13
+  Newton iter  1: ||F||_inf = 2.829e-25
+  Newton iter  2: ||F||_inf = 5.078e-32
+  Newton iter  3: ||F||_inf = 4.109e-57
+  Newton iter  4: ||F||_inf = 7.491e-96
+
+[Phase 1B] Rigorous Multiple-Shooting Krawczyk Proof (Existence + Exact R_2 Symmetry)...
+  Rigorous ||Y * F(X_hat)||_inf <= 1.980e-63
+  Krawczyk box radius      = 7.596e-61
+  ||I - Y*DF(B)||_inf     <= 5.927e-57
+  max |K(B)-X_hat| / rad  <= 2.607e-03
+  [CERTIFIED] Unique exact R_2-symmetric periodic orbit EXISTS!
+  vx*                      = [0.3471168881189269382427769203 +/- 2.04e-29]
+  vy*                      = [0.5327249453880302292620279877 +/- 8.08e-30]
+  tau*                     = [1.054318997154368612931500056 +/- 3.39e-28]
+  T*                       = [6.325913982926211677589000334 +/- 3.30e-29]
+  E*                       = [-1.287141995631857705040953793 +/- 2.69e-28]
+
+[Phase 2] Rigorous Collision-Free Tube & Syzygy Word Certification over [0, T*] (36 segments)...
+  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= 0.67366320 > 0
+  [CERTIFIED] Raw syzygy crossings (6):     321321
+  [CERTIFIED] Cyclic-reduced word (6):      321321
+  [CERTIFIED] Primitive root (3):           321
+  [CERTIFIED] Canonical primitive root (3): 123  (root == 123 (Fig-8 topological class))
+
+[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = 6 segments (tol=2.9e-39, OpenMP)...
+    Phase 3 progress: 5 / 6 segments done
+    Phase 3 progress: 6 / 6 segments done
+  Fundamental-leg segment 3-jets certified! max coeff radius = 1.798e-35
+  [CERTIFIED] Full-period 4D Poincare Return Map 3-Jet assembled! max coeff radius = 3.841e-26
+
+[Phase 4] Rigorous Symplecticity, Elliptic Spectrum & Order-4 Nonresonance...
+  Symplecticity check: 0 in (M^T J M - J) ? YES (max |entry| <= 1.979e-32)
+  [CERTIFIED] Strictly elliptic & distinct: -2 < mu1 < mu2 < 2
+  mu1                      = [-0.595193335037425897369939 +/- 4.43e-25]
+  mu2                      = [1.99719996418407677703050 +/- 1.25e-24]
+  nu1 = omega1/(2pi)       = [0.298092529004750122423759 +/- 2.18e-25]
+  nu2 = omega2/(2pi)       = [0.00842272470813137798255957 +/- 6.3e-29]
+  [CERTIFIED] Order-4 nonresonance holds! min |lam1^k1*lam2^k2 - 1| >= 5.291536e-02 at (0,-1)
+
+[Phase 5] Rigorous Symplectic Diagonalization & Degree-3 Birkhoff Normal Form...
+  Symplectic diagonalization check: C^T J C == i*J ? YES
+  Diagonalization check: D F(0) == diag(lam) ? YES
+  lam1 (Krein +)           = [-0.2975966675187129486850 +/- 3.03e-23] + [-0.9546916902758484895464 +/- 3.49e-23]*I
+  lam2 (Krein +)           = [0.9985999820920383885152 +/- 4.94e-23] + [0.05289684079206063287424 +/- 7.48e-26]*I
+  c11                      = [0.485634922390684351 +/- 2.25e-19] + [-0.151382206429824381 +/- 4.93e-19]*I
+  c12                      = [21.0077308720740197 +/- 4.10e-17] + [-6.54853369243510491 +/- 4.20e-18]*I
+  c21                      = [-1.16398058835253317 +/- 8.82e-19] + [21.9739208860045751 +/- 6.03e-18]*I
+  c22                      = [12.4716172222381716 +/- 3.15e-17] + [-235.442354369394759 +/- 1.61e-16]*I
+  d11 = c11/(2pi i lam1)   = [0.0809593287799476575 +/- 2.52e-20] + [+/- 1.98e-25]*I
+  d12 = c12/(2pi i lam1)   = [3.50216121653758973 +/- 3.42e-18] + [+/- 3.45e-25]*I
+  d21 = c21/(2pi i lam2)   = [3.50216121653758973 +/- 3.42e-18] + [+/- 2.66e-25]*I
+  d22 = c22/(2pi i lam2)   = [-37.5243492720483520 +/- 2.29e-19] + [+/- 2.94e-25]*I
+  d12 - d21 (must hit 0)   = [+/- 5.67e-25] + [+/- 6.11e-25]*I
+  det(Re(d)) [cycles]      = [-15.303079316589402562 +/- 4.25e-19]
+  det(Re(b)) [radians]     = [-604.14135589292120745 +/- 3.34e-18]
+  T*|E|^(3/2) [scale-inv]  = [9.23768125072454969617021 +/- 4.44e-25]
+
+============================================================================
+VERDICT FOR Figure-8-replay (elapsed: 158.37 s)
+  1. Existence & R_2 Symmetry:  CERTIFIED
+  2. Collision-Free & Topology: CERTIFIED (canonical root = 123, len 3)
+  3. Elliptic & Distinct:       CERTIFIED (-2 < mu1 < mu2 < 2)
+  4. Order-4 Nonresonance:      CERTIFIED (margin >= 5.292e-02)
+  5. BNF Symplecticity Check:   CERTIFIED (Im(d_jl) ni 0, d12 - d21 ni 0)
+  6. KAM Twist Non-Degeneracy:  CERTIFIED (0 not in det(D))
+  >>> OVERALL KAM STABILITY:    PROVED RIGOROUSLY! <<<
+============================================================================
+  Certificate saved to: certs/fig8_replay.json

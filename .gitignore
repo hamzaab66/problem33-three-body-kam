@@ -1,0 +1,14 @@
+# Compiled binaries
+kam_arb
+scan_orbits
+scan_scaled
+scan_high_rmin
+*.o
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary segment caches
+cache_*/
+*.tmp

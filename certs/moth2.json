@@ -1,0 +1,55 @@
+{
+  "orbit": "Moth-II-IB2",
+  "symmetry_k": 3,
+  "quarter_period_brake_symmetry": true,
+  "is_exact_choreography": false,
+  "precision_bits": 300,
+  "taylor_order": 32,
+  "segments_fundamental_leg": 35,
+  "elapsed_seconds": 521.810,
+  "proved_kam_stable": true,
+  "existence_and_symmetry": {
+    "krawczyk_box_radius": 5.226621e-53,
+    "contraction_norm_upper": 3.478970e-41,
+    "inclusion_ratio_upper": 6.250000e-02,
+    "vx": "[0.439165917887956240865687734256743342486980043 +/- 3.15e-46]",
+    "vy": "[0.452967643191250857283936964841020824991730334 +/- 4.97e-47]",
+    "tau": "[14.3346354575072214277868349463918162997880038 +/- 1.59e-44]",
+    "T": "[28.6692709150144428555736698927836325995760076 +/- 3.17e-44]",
+    "E": "[-1.30586083236217758259714885343675131271837154 +/- 1.69e-45]",
+    "T_scale_invariant": "[42.782089559825509397541976925958714 +/- 4.68e-34]"
+  },
+  "topology": {
+    "rmin_lower_bound": 0.0472347065,
+    "raw_word": "3213213231231231231231321321",
+    "reduced_word": "3213213231231231231231321321",
+    "primitive_root": "3213213231231231231231321321",
+    "canonical_primitive_root": "1213213213213213123123123123",
+    "canonical_root_length": 28,
+    "is_non_123": true
+  },
+  "linear_stability": {
+    "symplecticity_max_err": 8.075555e-17,
+    "mu1": "[1.553364038972175 +/- 3.45e-16]",
+    "mu2": "[1.697811076919950 +/- 4.54e-16]",
+    "nu1": "[0.1084506107736445 +/- 4.95e-17]",
+    "nu2": "[0.0886310319006803 +/- 6.73e-17]",
+    "order4_nonresonance_margin_lower": 1.2444963651e-01,
+    "worst_resonance_vector": [-1, 1]
+  },
+  "birkhoff_normal_form": {
+    "bnf_symplecticity_certified": true,
+    "d11_re": "[11.49921 +/- 5.12e-6]",
+    "d11_im": "[+/- 6.81e-7]",
+    "d12_re": "[-290.92202 +/- 6.29e-6]",
+    "d12_im": "[+/- 1.36e-6]",
+    "d21_re": "[-290.92202 +/- 6.76e-6]",
+    "d21_im": "[+/- 1.57e-6]",
+    "d22_re": "[-139.23534 +/- 3.87e-6]",
+    "d22_im": "[+/- 1.20e-6]",
+    "d12_minus_d21_re": "[+/- 3.55e-6]",
+    "det_D_cycles": "[-86236.72 +/- 5.21e-3]",
+    "det_B_radians": "[-3404489.1 +/- 0.0607]",
+    "twist_nonzero_certified": true
+  }
+}

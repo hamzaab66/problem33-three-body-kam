@@ -1,0 +1,327 @@
+Stage 1: Mapping true scale-invariant stability islands (T* >= 250) on 360x360 grid...
+Total true stability-island grid points (T* >= 250): 24425 (Fig-8: 4377, NON-FIG8: 20048)
+
+=== NON-FIG8 STABILITY ISLANDS (binned by 0.05x0.05) ===
+box [0.00,0.05]x[0.00,0.05]: count=  14 max_rmin=0.0013 min_chor_d=0.0390
+box [0.00,0.05]x[0.05,0.10]: count=  36 max_rmin=0.0045 min_chor_d=0.0763
+box [0.00,0.05]x[0.10,0.15]: count=  44 max_rmin=0.0037 min_chor_d=0.0297
+box [0.00,0.05]x[0.15,0.20]: count=  45 max_rmin=0.0043 min_chor_d=0.0473
+box [0.00,0.05]x[0.20,0.25]: count=  47 max_rmin=0.0163 min_chor_d=0.0451
+box [0.00,0.05]x[0.25,0.30]: count=  49 max_rmin=0.0237 min_chor_d=0.0554
+box [0.00,0.05]x[0.30,0.35]: count=  41 max_rmin=0.0160 min_chor_d=0.0627
+box [0.00,0.05]x[0.35,0.40]: count=  47 max_rmin=0.0285 min_chor_d=0.0682
+box [0.00,0.05]x[0.40,0.45]: count=  39 max_rmin=0.0058 min_chor_d=0.0391
+box [0.00,0.05]x[0.45,0.50]: count=  49 max_rmin=0.0140 min_chor_d=0.0241
+box [0.00,0.05]x[0.50,0.55]: count=  54 max_rmin=0.0046 min_chor_d=0.0298
+box [0.00,0.05]x[0.55,0.60]: count=  34 max_rmin=0.0024 min_chor_d=0.0584
+box [0.00,0.05]x[0.60,0.65]: count=   2 max_rmin=0.0001 min_chor_d=1.0133
+box [0.00,0.05]x[0.65,0.70]: count=  30 max_rmin=0.0051 min_chor_d=0.0499
+box [0.00,0.05]x[0.70,0.75]: count=  82 max_rmin=0.0055 min_chor_d=0.0692
+box [0.00,0.05]x[0.75,0.80]: count=  44 max_rmin=0.0034 min_chor_d=0.0621
+box [0.00,0.05]x[0.80,0.85]: count=  93 max_rmin=0.0027 min_chor_d=0.0917
+box [0.00,0.05]x[0.85,0.90]: count=  31 max_rmin=0.0025 min_chor_d=1.9231
+box [0.05,0.10]x[0.00,0.05]: count=  23 max_rmin=0.0009 min_chor_d=0.0623
+box [0.05,0.10]x[0.05,0.10]: count=  32 max_rmin=0.0063 min_chor_d=0.0620
+box [0.05,0.10]x[0.10,0.15]: count=  20 max_rmin=0.0057 min_chor_d=0.0713
+box [0.05,0.10]x[0.15,0.20]: count=  44 max_rmin=0.0074 min_chor_d=0.0956
+box [0.05,0.10]x[0.20,0.25]: count=  43 max_rmin=0.0055 min_chor_d=0.0636
+box [0.05,0.10]x[0.25,0.30]: count=  59 max_rmin=0.0064 min_chor_d=0.0406
+box [0.05,0.10]x[0.30,0.35]: count=  63 max_rmin=0.0080 min_chor_d=0.0519
+box [0.05,0.10]x[0.35,0.40]: count=  51 max_rmin=0.0042 min_chor_d=0.0448
+box [0.05,0.10]x[0.40,0.45]: count=  42 max_rmin=0.0214 min_chor_d=0.0106
+box [0.05,0.10]x[0.45,0.50]: count=  50 max_rmin=0.0186 min_chor_d=0.0510
+box [0.05,0.10]x[0.50,0.55]: count=  64 max_rmin=0.0071 min_chor_d=0.0232
+box [0.05,0.10]x[0.55,0.60]: count= 120 max_rmin=0.0098 min_chor_d=0.0354
+box [0.05,0.10]x[0.60,0.65]: count=  64 max_rmin=0.0010 min_chor_d=0.0508
+box [0.05,0.10]x[0.65,0.70]: count=  43 max_rmin=0.0078 min_chor_d=0.0391
+box [0.05,0.10]x[0.70,0.75]: count=  73 max_rmin=0.0169 min_chor_d=0.0461
+box [0.05,0.10]x[0.75,0.80]: count=  64 max_rmin=0.0125 min_chor_d=0.0322
+box [0.05,0.10]x[0.80,0.85]: count= 131 max_rmin=0.0104 min_chor_d=0.0668
+box [0.05,0.10]x[0.85,0.90]: count=  36 max_rmin=0.0081 min_chor_d=1.9027
+box [0.10,0.15]x[0.00,0.05]: count=  17 max_rmin=0.0016 min_chor_d=0.0573
+box [0.10,0.15]x[0.05,0.10]: count=  36 max_rmin=0.0066 min_chor_d=0.0772
+box [0.10,0.15]x[0.10,0.15]: count=  62 max_rmin=0.0065 min_chor_d=0.0666
+box [0.10,0.15]x[0.15,0.20]: count=  38 max_rmin=0.0209 min_chor_d=0.0485
+box [0.10,0.15]x[0.20,0.25]: count=  44 max_rmin=0.0102 min_chor_d=0.0381
+box [0.10,0.15]x[0.25,0.30]: count=  36 max_rmin=0.0019 min_chor_d=0.0254
+box [0.10,0.15]x[0.30,0.35]: count=  60 max_rmin=0.0110 min_chor_d=0.0309
+box [0.10,0.15]x[0.35,0.40]: count=  92 max_rmin=0.0061 min_chor_d=0.0476
+box [0.10,0.15]x[0.40,0.45]: count=  72 max_rmin=0.0051 min_chor_d=0.0529
+box [0.10,0.15]x[0.45,0.50]: count=  55 max_rmin=0.0281 min_chor_d=0.0142
+box [0.10,0.15]x[0.50,0.55]: count=  62 max_rmin=0.0287 min_chor_d=0.0256
+box [0.10,0.15]x[0.55,0.60]: count= 171 max_rmin=0.0045 min_chor_d=0.0090
+box [0.10,0.15]x[0.60,0.65]: count=  95 max_rmin=0.0033 min_chor_d=0.0211
+box [0.10,0.15]x[0.65,0.70]: count=  68 max_rmin=0.0384 min_chor_d=0.0602
+box [0.10,0.15]x[0.70,0.75]: count=  76 max_rmin=0.0270 min_chor_d=0.0439
+box [0.10,0.15]x[0.75,0.80]: count=  68 max_rmin=0.0287 min_chor_d=0.0150
+box [0.10,0.15]x[0.80,0.85]: count= 129 max_rmin=0.0243 min_chor_d=0.0422
+box [0.10,0.15]x[0.85,0.90]: count=  32 max_rmin=0.0185 min_chor_d=1.9604
+box [0.15,0.20]x[0.00,0.05]: count=  27 max_rmin=0.0011 min_chor_d=0.0276
+box [0.15,0.20]x[0.05,0.10]: count=  37 max_rmin=0.0016 min_chor_d=0.0818
+box [0.15,0.20]x[0.10,0.15]: count=  33 max_rmin=0.0119 min_chor_d=0.0338
+box [0.15,0.20]x[0.15,0.20]: count=  53 max_rmin=0.0150 min_chor_d=0.0407
+box [0.15,0.20]x[0.20,0.25]: count=  40 max_rmin=0.0023 min_chor_d=0.0497
+box [0.15,0.20]x[0.25,0.30]: count=  45 max_rmin=0.0017 min_chor_d=0.0684
+box [0.15,0.20]x[0.30,0.35]: count=  64 max_rmin=0.0045 min_chor_d=0.0665
+box [0.15,0.20]x[0.35,0.40]: count=  76 max_rmin=0.0017 min_chor_d=0.0381
+box [0.15,0.20]x[0.40,0.45]: count=  62 max_rmin=0.0097 min_chor_d=0.0333
+box [0.15,0.20]x[0.45,0.50]: count=  99 max_rmin=0.0391 min_chor_d=0.0225
+box [0.15,0.20]x[0.50,0.55]: count=  38 max_rmin=0.0289 min_chor_d=0.0243
+box [0.15,0.20]x[0.55,0.60]: count= 243 max_rmin=0.0103 min_chor_d=0.0165
+box [0.15,0.20]x[0.60,0.65]: count= 117 max_rmin=0.0173 min_chor_d=0.0254
+box [0.15,0.20]x[0.65,0.70]: count=  72 max_rmin=0.0511 min_chor_d=0.0320
+box [0.15,0.20]x[0.70,0.75]: count=  62 max_rmin=0.0858 min_chor_d=0.0519
+box [0.15,0.20]x[0.75,0.80]: count=  84 max_rmin=0.0535 min_chor_d=0.0465
+box [0.15,0.20]x[0.80,0.85]: count= 119 max_rmin=0.0451 min_chor_d=0.0623
+box [0.15,0.20]x[0.85,0.90]: count=  32 max_rmin=0.0339 min_chor_d=1.8701
+box [0.20,0.25]x[0.00,0.05]: count=  12 max_rmin=0.0015 min_chor_d=0.0446
+box [0.20,0.25]x[0.05,0.10]: count=  41 max_rmin=0.0040 min_chor_d=0.0689
+box [0.20,0.25]x[0.10,0.15]: count=  45 max_rmin=0.0152 min_chor_d=0.0963
+box [0.20,0.25]x[0.15,0.20]: count=  55 max_rmin=0.0092 min_chor_d=0.0436
+box [0.20,0.25]x[0.20,0.25]: count=  36 max_rmin=0.0020 min_chor_d=0.0392
+box [0.20,0.25]x[0.25,0.30]: count=  52 max_rmin=0.0043 min_chor_d=0.0532
+box [0.20,0.25]x[0.30,0.35]: count=  90 max_rmin=0.0040 min_chor_d=0.0288
+box [0.20,0.25]x[0.35,0.40]: count=  60 max_rmin=0.0057 min_chor_d=0.0492
+box [0.20,0.25]x[0.40,0.45]: count=  42 max_rmin=0.0021 min_chor_d=0.0599
+box [0.20,0.25]x[0.45,0.50]: count= 128 max_rmin=0.0085 min_chor_d=0.0266
+box [0.20,0.25]x[0.50,0.55]: count=  13 max_rmin=0.0027 min_chor_d=0.0284
+box [0.20,0.25]x[0.55,0.60]: count= 249 max_rmin=0.0235 min_chor_d=0.0129
+box [0.20,0.25]x[0.60,0.65]: count=  84 max_rmin=0.0235 min_chor_d=0.0165
+box [0.20,0.25]x[0.65,0.70]: count=  61 max_rmin=0.0170 min_chor_d=0.0449
+box [0.20,0.25]x[0.70,0.75]: count=  79 max_rmin=0.1207 min_chor_d=0.0319
+box [0.20,0.25]x[0.75,0.80]: count=  89 max_rmin=0.0634 min_chor_d=0.0408
+box [0.20,0.25]x[0.80,0.85]: count=  92 max_rmin=0.0738 min_chor_d=0.0272
+box [0.20,0.25]x[0.85,0.90]: count=  33 max_rmin=0.0550 min_chor_d=1.7620
+box [0.25,0.30]x[0.00,0.05]: count=  24 max_rmin=0.0011 min_chor_d=0.0494
+box [0.25,0.30]x[0.05,0.10]: count=  84 max_rmin=0.0077 min_chor_d=0.0841
+box [0.25,0.30]x[0.10,0.15]: count=  67 max_rmin=0.0122 min_chor_d=0.0626
+box [0.25,0.30]x[0.15,0.20]: count=  40 max_rmin=0.0014 min_chor_d=0.1012
+box [0.25,0.30]x[0.20,0.25]: count=  37 max_rmin=0.0004 min_chor_d=0.2940
+box [0.25,0.30]x[0.25,0.30]: count= 128 max_rmin=0.0045 min_chor_d=0.1214
+box [0.25,0.30]x[0.30,0.35]: count= 124 max_rmin=0.0040 min_chor_d=0.0871
+box [0.25,0.30]x[0.35,0.40]: count=  82 max_rmin=0.0015 min_chor_d=0.0706
+box [0.25,0.30]x[0.40,0.45]: count=  66 max_rmin=0.0046 min_chor_d=0.0342
+box [0.25,0.30]x[0.45,0.50]: count= 157 max_rmin=0.0046 min_chor_d=0.0392
+box [0.25,0.30]x[0.50,0.55]: count=  28 max_rmin=0.0116 min_chor_d=0.0440
+box [0.25,0.30]x[0.55,0.60]: count= 193 max_rmin=0.0205 min_chor_d=0.0165
+box [0.25,0.30]x[0.60,0.65]: count=  16 max_rmin=0.0094 min_chor_d=0.0334
+box [0.25,0.30]x[0.65,0.70]: count=  90 max_rmin=0.0228 min_chor_d=0.0150
+box [0.25,0.30]x[0.70,0.75]: count=  58 max_rmin=0.1538 min_chor_d=0.0687
+box [0.25,0.30]x[0.75,0.80]: count=  99 max_rmin=0.1100 min_chor_d=0.0233
+box [0.25,0.30]x[0.80,0.85]: count=  53 max_rmin=0.1055 min_chor_d=0.1220
+box [0.25,0.30]x[0.85,0.90]: count=  33 max_rmin=0.0827 min_chor_d=1.6044
+box [0.30,0.35]x[0.05,0.10]: count=  13 max_rmin=0.0025 min_chor_d=0.0831
+box [0.30,0.35]x[0.10,0.15]: count=  81 max_rmin=0.0110 min_chor_d=0.1113
+box [0.30,0.35]x[0.15,0.20]: count=  12 max_rmin=0.0002 min_chor_d=1.2229
+box [0.30,0.35]x[0.20,0.25]: count=  54 max_rmin=0.0013 min_chor_d=1.1620
+box [0.30,0.35]x[0.25,0.30]: count= 134 max_rmin=0.0027 min_chor_d=0.9906
+box [0.30,0.35]x[0.30,0.35]: count= 114 max_rmin=0.0018 min_chor_d=0.4128
+box [0.30,0.35]x[0.35,0.40]: count=  95 max_rmin=0.0010 min_chor_d=0.1935
+box [0.30,0.35]x[0.40,0.45]: count=  95 max_rmin=0.0040 min_chor_d=0.0080
+box [0.30,0.35]x[0.45,0.50]: count= 223 max_rmin=0.0070 min_chor_d=0.0123
+box [0.30,0.35]x[0.50,0.55]: count=  36 max_rmin=0.0399 min_chor_d=0.0255
+box [0.30,0.35]x[0.60,0.65]: count=  33 max_rmin=0.0207 min_chor_d=0.0221
+box [0.30,0.35]x[0.65,0.70]: count=  83 max_rmin=0.0250 min_chor_d=0.0263
+box [0.30,0.35]x[0.70,0.75]: count=  79 max_rmin=0.0424 min_chor_d=0.0334
+box [0.30,0.35]x[0.75,0.80]: count= 122 max_rmin=0.1573 min_chor_d=0.0531
+box [0.30,0.35]x[0.80,0.85]: count=  34 max_rmin=0.1197 min_chor_d=1.3537
+box [0.30,0.35]x[0.85,0.90]: count=   1 max_rmin=0.0839 min_chor_d=1.5976
+box [0.35,0.40]x[0.05,0.10]: count=  20 max_rmin=0.0038 min_chor_d=1.3805
+box [0.35,0.40]x[0.10,0.15]: count=  90 max_rmin=0.0033 min_chor_d=1.3099
+box [0.35,0.40]x[0.15,0.20]: count=  38 max_rmin=0.0008 min_chor_d=1.3250
+box [0.35,0.40]x[0.20,0.25]: count=  66 max_rmin=0.0053 min_chor_d=1.2581
+box [0.35,0.40]x[0.25,0.30]: count= 107 max_rmin=0.0024 min_chor_d=1.1486
+box [0.35,0.40]x[0.30,0.35]: count=  67 max_rmin=0.0045 min_chor_d=0.9838
+box [0.35,0.40]x[0.35,0.40]: count= 122 max_rmin=0.0022 min_chor_d=0.4903
+box [0.35,0.40]x[0.40,0.45]: count= 129 max_rmin=0.0031 min_chor_d=0.0358
+box [0.35,0.40]x[0.45,0.50]: count= 246 max_rmin=0.0199 min_chor_d=0.0115
+box [0.35,0.40]x[0.50,0.55]: count=  24 max_rmin=0.0102 min_chor_d=0.0175
+box [0.35,0.40]x[0.60,0.65]: count=  60 max_rmin=0.0511 min_chor_d=0.0326
+box [0.35,0.40]x[0.65,0.70]: count=  85 max_rmin=0.0517 min_chor_d=0.0173
+box [0.35,0.40]x[0.70,0.75]: count= 105 max_rmin=0.0449 min_chor_d=0.0444
+box [0.35,0.40]x[0.75,0.80]: count=  71 max_rmin=0.2232 min_chor_d=0.0759
+box [0.35,0.40]x[0.80,0.85]: count=  37 max_rmin=0.1696 min_chor_d=1.1346
+box [0.40,0.45]x[0.05,0.10]: count= 183 max_rmin=0.0034 min_chor_d=0.4530
+box [0.40,0.45]x[0.10,0.15]: count=  21 max_rmin=0.0005 min_chor_d=1.2954
+box [0.40,0.45]x[0.15,0.20]: count=  44 max_rmin=0.0018 min_chor_d=1.2870
+box [0.40,0.45]x[0.20,0.25]: count=  83 max_rmin=0.0065 min_chor_d=1.1928
+box [0.40,0.45]x[0.25,0.30]: count= 128 max_rmin=0.0038 min_chor_d=1.0744
+box [0.40,0.45]x[0.30,0.35]: count=  82 max_rmin=0.0046 min_chor_d=0.9782
+box [0.40,0.45]x[0.35,0.40]: count= 137 max_rmin=0.0037 min_chor_d=0.0373
+box [0.40,0.45]x[0.40,0.45]: count= 199 max_rmin=0.0483 min_chor_d=0.0462
+box [0.40,0.45]x[0.45,0.50]: count= 241 max_rmin=0.0125 min_chor_d=0.0160
+box [0.40,0.45]x[0.55,0.60]: count=   9 max_rmin=0.0124 min_chor_d=0.0848
+box [0.40,0.45]x[0.60,0.65]: count=  68 max_rmin=0.0163 min_chor_d=0.0371
+box [0.40,0.45]x[0.65,0.70]: count=  87 max_rmin=0.0411 min_chor_d=0.0216
+box [0.40,0.45]x[0.70,0.75]: count= 127 max_rmin=0.3093 min_chor_d=0.0373
+box [0.40,0.45]x[0.75,0.80]: count=  33 max_rmin=0.2351 min_chor_d=0.9566
+box [0.40,0.45]x[0.80,0.85]: count=  12 max_rmin=0.1863 min_chor_d=1.0911
+box [0.45,0.50]x[0.00,0.05]: count=  42 max_rmin=0.0004 min_chor_d=0.2327
+box [0.45,0.50]x[0.05,0.10]: count=  82 max_rmin=0.0007 min_chor_d=0.2623
+box [0.45,0.50]x[0.10,0.15]: count=  21 max_rmin=0.0004 min_chor_d=0.0672
+box [0.45,0.50]x[0.15,0.20]: count=  72 max_rmin=0.0008 min_chor_d=0.1233
+box [0.45,0.50]x[0.20,0.25]: count=  71 max_rmin=0.0011 min_chor_d=0.6262
+box [0.45,0.50]x[0.25,0.30]: count=  72 max_rmin=0.0015 min_chor_d=0.3582
+box [0.45,0.50]x[0.30,0.35]: count=  86 max_rmin=0.0028 min_chor_d=0.5444
+box [0.45,0.50]x[0.35,0.40]: count= 196 max_rmin=0.0719 min_chor_d=0.0485
+box [0.45,0.50]x[0.40,0.45]: count= 203 max_rmin=0.0613 min_chor_d=0.0361
+box [0.45,0.50]x[0.45,0.50]: count= 201 max_rmin=0.0185 min_chor_d=0.0195
+box [0.45,0.50]x[0.55,0.60]: count=  43 max_rmin=0.0108 min_chor_d=0.0519
+box [0.45,0.50]x[0.60,0.65]: count=  73 max_rmin=0.1196 min_chor_d=0.0370
+box [0.45,0.50]x[0.65,0.70]: count= 112 max_rmin=0.4254 min_chor_d=0.0262
+box [0.45,0.50]x[0.70,0.75]: count=  65 max_rmin=0.4002 min_chor_d=0.1100
+box [0.45,0.50]x[0.75,0.80]: count=  38 max_rmin=0.3162 min_chor_d=0.9765
+box [0.50,0.55]x[0.05,0.10]: count=   6 max_rmin=0.0001 min_chor_d=0.2412
+box [0.50,0.55]x[0.10,0.15]: count=  22 max_rmin=0.0004 min_chor_d=0.0499
+box [0.50,0.55]x[0.15,0.20]: count=  51 max_rmin=0.0018 min_chor_d=0.1063
+box [0.50,0.55]x[0.20,0.25]: count=  73 max_rmin=0.0046 min_chor_d=0.0500
+box [0.50,0.55]x[0.25,0.30]: count= 108 max_rmin=0.0043 min_chor_d=0.0354
+box [0.50,0.55]x[0.30,0.35]: count= 124 max_rmin=0.0131 min_chor_d=0.0641
+box [0.50,0.55]x[0.35,0.40]: count= 202 max_rmin=0.0080 min_chor_d=0.0442
+box [0.50,0.55]x[0.40,0.45]: count= 197 max_rmin=0.0109 min_chor_d=0.0308
+box [0.50,0.55]x[0.45,0.50]: count=  70 max_rmin=0.0117 min_chor_d=0.0220
+box [0.50,0.55]x[0.50,0.55]: count=  33 max_rmin=0.0626 min_chor_d=0.0387
+box [0.50,0.55]x[0.55,0.60]: count=  92 max_rmin=0.0161 min_chor_d=0.0319
+box [0.50,0.55]x[0.60,0.65]: count=  84 max_rmin=0.1869 min_chor_d=0.0397
+box [0.50,0.55]x[0.65,0.70]: count= 117 max_rmin=0.5716 min_chor_d=0.0745
+box [0.50,0.55]x[0.70,0.75]: count=  43 max_rmin=0.4326 min_chor_d=0.9767
+box [0.50,0.55]x[0.75,0.80]: count=   1 max_rmin=0.3188 min_chor_d=0.9873
+box [0.55,0.60]x[0.00,0.05]: count=   9 max_rmin=0.0006 min_chor_d=0.1844
+box [0.55,0.60]x[0.05,0.10]: count=  28 max_rmin=0.0011 min_chor_d=0.1035
+box [0.55,0.60]x[0.10,0.15]: count=  52 max_rmin=0.0018 min_chor_d=0.0329
+box [0.55,0.60]x[0.15,0.20]: count=  58 max_rmin=0.0043 min_chor_d=0.0483
+box [0.55,0.60]x[0.20,0.25]: count=  73 max_rmin=0.0064 min_chor_d=0.0483
+box [0.55,0.60]x[0.25,0.30]: count=  78 max_rmin=0.0332 min_chor_d=0.0804
+box [0.55,0.60]x[0.30,0.35]: count=  82 max_rmin=0.0158 min_chor_d=0.0417
+box [0.55,0.60]x[0.35,0.40]: count= 156 max_rmin=0.0080 min_chor_d=0.0161
+box [0.55,0.60]x[0.40,0.45]: count=  83 max_rmin=0.0459 min_chor_d=0.0150
+box [0.55,0.60]x[0.45,0.50]: count=  25 max_rmin=0.0183 min_chor_d=0.0403
+box [0.55,0.60]x[0.50,0.55]: count=  79 max_rmin=0.0189 min_chor_d=0.0368
+box [0.55,0.60]x[0.55,0.60]: count= 103 max_rmin=0.2254 min_chor_d=0.0269
+box [0.55,0.60]x[0.60,0.65]: count= 148 max_rmin=0.6524 min_chor_d=0.0713
+box [0.55,0.60]x[0.65,0.70]: count=  42 max_rmin=0.5983 min_chor_d=0.7012
+box [0.55,0.60]x[0.70,0.75]: count=  16 max_rmin=0.4792 min_chor_d=0.9921
+box [0.60,0.65]x[0.00,0.05]: count=  11 max_rmin=0.0004 min_chor_d=0.0516
+box [0.60,0.65]x[0.05,0.10]: count=  47 max_rmin=0.0020 min_chor_d=0.0672
+box [0.60,0.65]x[0.10,0.15]: count=  51 max_rmin=0.0070 min_chor_d=0.0236
+box [0.60,0.65]x[0.15,0.20]: count=  54 max_rmin=0.0126 min_chor_d=0.0519
+box [0.60,0.65]x[0.20,0.25]: count=  68 max_rmin=0.0234 min_chor_d=0.0375
+box [0.60,0.65]x[0.25,0.30]: count=  49 max_rmin=0.0360 min_chor_d=0.0530
+box [0.60,0.65]x[0.30,0.35]: count=  59 max_rmin=0.0698 min_chor_d=0.0270
+box [0.60,0.65]x[0.35,0.40]: count=  64 max_rmin=0.0080 min_chor_d=0.0139
+box [0.60,0.65]x[0.40,0.45]: count=  75 max_rmin=0.0382 min_chor_d=0.0182
+box [0.60,0.65]x[0.45,0.50]: count=  71 max_rmin=0.2152 min_chor_d=0.0388
+box [0.60,0.65]x[0.50,0.55]: count= 122 max_rmin=0.5189 min_chor_d=0.0307
+box [0.60,0.65]x[0.55,0.60]: count= 183 max_rmin=0.5924 min_chor_d=0.0564
+box [0.60,0.65]x[0.60,0.65]: count=  62 max_rmin=0.6407 min_chor_d=0.0993
+box [0.60,0.65]x[0.65,0.70]: count=  27 max_rmin=0.6459 min_chor_d=1.0279
+box [0.65,0.70]x[0.00,0.05]: count=  12 max_rmin=0.0003 min_chor_d=0.0774
+box [0.65,0.70]x[0.05,0.10]: count=  53 max_rmin=0.0011 min_chor_d=0.0558
+box [0.65,0.70]x[0.10,0.15]: count=  66 max_rmin=0.0037 min_chor_d=0.0345
+box [0.65,0.70]x[0.15,0.20]: count=  74 max_rmin=0.0093 min_chor_d=0.0523
+box [0.65,0.70]x[0.20,0.25]: count=  67 max_rmin=0.0203 min_chor_d=0.0379
+box [0.65,0.70]x[0.25,0.30]: count=  73 max_rmin=0.0692 min_chor_d=0.0203
+box [0.65,0.70]x[0.30,0.35]: count=  92 max_rmin=0.1847 min_chor_d=0.0474
+box [0.65,0.70]x[0.35,0.40]: count=  76 max_rmin=0.1269 min_chor_d=0.0192
+box [0.65,0.70]x[0.40,0.45]: count=  80 max_rmin=0.0765 min_chor_d=0.0434
+box [0.65,0.70]x[0.45,0.50]: count= 158 max_rmin=0.4331 min_chor_d=0.0168
+box [0.65,0.70]x[0.50,0.55]: count= 246 max_rmin=0.5098 min_chor_d=0.0372
+box [0.65,0.70]x[0.55,0.60]: count=  91 max_rmin=0.5672 min_chor_d=0.2062
+box [0.65,0.70]x[0.60,0.65]: count=  29 max_rmin=0.6004 min_chor_d=1.0692
+box [0.70,0.75]x[0.00,0.05]: count=  27 max_rmin=0.0008 min_chor_d=0.1414
+box [0.70,0.75]x[0.05,0.10]: count=  59 max_rmin=0.0034 min_chor_d=0.0467
+box [0.70,0.75]x[0.10,0.15]: count=  71 max_rmin=0.0208 min_chor_d=0.0702
+box [0.70,0.75]x[0.15,0.20]: count=  66 max_rmin=0.0347 min_chor_d=0.0321
+box [0.70,0.75]x[0.20,0.25]: count=  65 max_rmin=0.0548 min_chor_d=0.0157
+box [0.70,0.75]x[0.25,0.30]: count=  72 max_rmin=0.1622 min_chor_d=0.0408
+box [0.70,0.75]x[0.30,0.35]: count=  72 max_rmin=0.2037 min_chor_d=0.0258
+box [0.70,0.75]x[0.35,0.40]: count= 112 max_rmin=0.2969 min_chor_d=0.0213
+box [0.70,0.75]x[0.40,0.45]: count= 195 max_rmin=0.3272 min_chor_d=0.0405
+box [0.70,0.75]x[0.45,0.50]: count= 324 max_rmin=0.4339 min_chor_d=0.0580
+box [0.70,0.75]x[0.50,0.55]: count= 156 max_rmin=0.4946 min_chor_d=0.2306
+box [0.70,0.75]x[0.55,0.60]: count=  24 max_rmin=0.5185 min_chor_d=1.1264
+box [0.75,0.80]x[0.00,0.05]: count=  46 max_rmin=0.0054 min_chor_d=0.1616
+box [0.75,0.80]x[0.05,0.10]: count=  93 max_rmin=0.0204 min_chor_d=0.0895
+box [0.75,0.80]x[0.10,0.15]: count=  83 max_rmin=0.0480 min_chor_d=0.0908
+box [0.75,0.80]x[0.15,0.20]: count=  96 max_rmin=0.0760 min_chor_d=0.0426
+box [0.75,0.80]x[0.20,0.25]: count=  89 max_rmin=0.1064 min_chor_d=0.0266
+box [0.75,0.80]x[0.25,0.30]: count= 110 max_rmin=0.1766 min_chor_d=0.0715
+box [0.75,0.80]x[0.30,0.35]: count= 217 max_rmin=0.2346 min_chor_d=0.0488
+box [0.75,0.80]x[0.35,0.40]: count= 291 max_rmin=0.2921 min_chor_d=0.0374
+box [0.75,0.80]x[0.40,0.45]: count= 320 max_rmin=0.3607 min_chor_d=0.0723
+box [0.75,0.80]x[0.45,0.50]: count= 145 max_rmin=0.4188 min_chor_d=0.4197
+box [0.75,0.80]x[0.50,0.55]: count=   1 max_rmin=0.4215 min_chor_d=1.2181
+box [0.80,0.85]x[0.15,0.20]: count=   5 max_rmin=0.0838 min_chor_d=1.2265
+box [0.80,0.85]x[0.20,0.25]: count=  43 max_rmin=0.1278 min_chor_d=0.1129
+box [0.80,0.85]x[0.25,0.30]: count=  90 max_rmin=0.1783 min_chor_d=0.1065
+box [0.80,0.85]x[0.30,0.35]: count= 287 max_rmin=0.2333 min_chor_d=0.1956
+box [0.80,0.85]x[0.35,0.40]: count= 172 max_rmin=0.2896 min_chor_d=0.0647
+box [0.80,0.85]x[0.40,0.45]: count=  16 max_rmin=0.3109 min_chor_d=1.0497
+box [0.85,0.90]x[0.05,0.10]: count=   1 max_rmin=0.0184 min_chor_d=1.2408
+box [0.85,0.90]x[0.10,0.15]: count=   7 max_rmin=0.0459 min_chor_d=1.2673
+box [0.85,0.90]x[0.15,0.20]: count=  20 max_rmin=0.0823 min_chor_d=1.3220
+box [0.85,0.90]x[0.20,0.25]: count=  37 max_rmin=0.1252 min_chor_d=1.3695
+box [0.85,0.90]x[0.25,0.30]: count=  54 max_rmin=0.1744 min_chor_d=1.3714
+box [0.85,0.90]x[0.30,0.35]: count=   1 max_rmin=0.1769 min_chor_d=1.3874
+
+=== BEST CHOREOGRAPHY PROXIMITY INSIDE NON-FIG8 STABILITY ISLANDS ===
+vx=0.32689 vy=0.44925 E=-1.5740 rmin=0.0002 chor_d=0.00796 at t=126.2009 (k=1) syz=213231231231321321
+vx=0.11962 vy=0.55663 E=-1.5276 rmin=0.0017 chor_d=0.00902 at t=56.6745 (k=1) syz=321321321312312312312
+vx=0.07966 vy=0.41179 E=-1.9722 rmin=0.0008 chor_d=0.01063 at t=88.4036 (k=2) syz=1323123121213
+vx=0.36934 vy=0.48921 E=-1.3728 rmin=0.0023 chor_d=0.01152 at t=92.5666 (k=1) syz=32132132132312312312
+vx=0.33937 vy=0.46174 E=-1.5149 rmin=0.0009 chor_d=0.01233 at t=104.2672 (k=1) syz=321321323123123123132
+vx=0.38432 vy=0.49170 E=-1.3316 rmin=0.0027 chor_d=0.01286 at t=89.8170 (k=1) syz=32132132132132312312
+vx=0.21451 vy=0.58410 E=-1.3384 rmin=0.0069 chor_d=0.01289 at t=142.5733 (k=1) syz=32132132131231231231
+vx=0.62406 vy=0.39182 E=-0.8711 rmin=0.0001 chor_d=0.01395 at t=163.6097 (k=2) syz=3213213212313232321231
+vx=0.24698 vy=0.56412 E=-1.3623 rmin=0.0017 chor_d=0.01397 at t=70.4920 (k=2) syz=32132132132132131231
+vx=0.12212 vy=0.48921Stage 2: Refining 4603 deduplicated non-Fig8 candidates (from 8251 raw)...
+ E=-1.7373 rmin=0.0001 chor_d=0.01417 at t=96.1473 (k=1) syz=321321321321231212132
+vx=0.14209 vy=0.77888 E=-0.6194 rmin=0.0011 chor_d=0.01499 at t=371.4772 (k=2) syz=321213213232132121321
+vx=0.56662 vy=0.41429 E=-1.0219 rmin=0.0005 chor_d=0.01502 at t=157.9136 (k=2) syz=32132132132312312312
+vx=0.29942 vy=0.65902 E=-0.9281 rmin=0.0003 chor_d=0.01503 at t=8.5713 (k=1) syz=3213213213213231231
+vx=0.71146 vy=0.23948 E=-0.8094 rmin=0.0008 chor_d=0.01574 at t=120.4322 (k=1) syz=1313132132323232323
+vx=0.22950 vy=0.57162 E=-1.3618 rmin=0.0019 chor_d=0.01591 at t=102.4071 (k=1) syz=32132132132131231231
+vx=0.44675 vy=0.48671 E=-1.1906 rmin=0.0026 chor_d=0.01602 at t=47.2965 (k=2) syz=32132132132132312312
+vx=0.57411 vy=0.39681 E=-1.0388 rmin=0.0012 chor_d=0.01609 at t=103.9319 (k=2) syz=321321323123123123132
+vx=0.21701 vy=0.61906 E=-1.2090 rmin=0.0002 chor_d=0.01648 at t=34.5387 (k=1) syz=32132132132131231231
+vx=0.19953 vy=0.57162 E=-1.4003 rmin=0.0009 chor_d=0.01650 at t=142.9227 (k=2) syz=32132132131231231231
+vx=0.25697 vy=0.56412 E=-1.3472 rmin=0.0104 chor_d=0.01652 at t=146.2783 (k=2) syz=32132132132132131231
+vx=0.66651 vy=0.45425 E=-0.5483 rmin=0.0011 chor_d=0.01677 at t=561.9466 (k=2) syz=321321321213213213232
+vx=0.23199 vy=0.57162 E=-1.3583 rmin=0.0016 chor_d=0.01692 at t=145.5340 (k=1) syz=32132132132131231231
+vx=0.39681 vy=0.67650 E=-0.6547 rmin=0.0030 chor_d=0.01730 at t=161.4142 (k=1) syz=12
+vx=0.38682 vy=0.50169 E=-1.2960 rmin=0.0004 chor_d=0.01750 at t=143.7884 (k=2) syz=32132132132132132312
+vx=0.27195 vy=0.55663 E=-1.3486 rmin=0.0017 chor_d=0.01771 at t=42.1102 (k=1) syz=321321321321321321312
+vx=0.33438 vy=0.49420 E=-1.4319 rmin=0.0008 chor_d=0.01800 at t=40.2601 (k=1) syz=32132132132312312312
+vx=0.27445 vy=0.56912 E=-1.3024 rmin=0.0029 chor_d=0.01822 at t=100.2162 (k=1) syz=32132132132132131231
+vx=0.61906 vy=0.44675 E=-0.7515 rmin=0.0035 chor_d=0.01823 at t=55.9446 (k=1) syz=3213213213123131231
+vx=0.15708 vy=0.55913 E=-1.4881 rmin=0.0014 chor_d=0.01890 at t=60.1571 (k=2) syz=321321321312312312312
+vx=0.25447 vy=0.68898 E=-0.8816 rmin=0.0003 chor_d=0.01891 at t=18.5408 (k=2) syz=3213213213213213212
+vx=0.25197 vy=0.55663 E=-1.3800 rmin=0.0025 chor_d=0.01892 at t=114.5696 (k=1) syz=321321321321321321312
+vx=0.25946 vy=0.55913 E=-1.3602 rmin=0.0006 chor_d=0.01907 at t=126.4427 (k=1) syz=321321321321321321312
+vx=0.41429 vy=0.45924 E=-1.3524 rmin=0.0008 chor_d=0.01910 at t=136.4348 (k=1) syz=32132132312312312312
+vx=0.25197 vy=0.57411 E=-1.3207 rmin=0.0148 chor_d=0.01913 at t=83.0905 (k=1) syz=32132132132131231231
+vx=0.66651 vy=0.38682 E=-0.7184 rmin=0.0006 chor_d=0.01923 at t=306.7975 (k=1) syz=21312312121213213131
+vx=0.38932 vy=0.49920 E=-1.2977 rmin=0.0199 chor_d=0.01942 at t=100.7159 (k=2) syz=32132132132132132312
+vx=0.47672 vy=0.46923 E=-1.1577 rmin=0.0002 chor_d=0.01948 at t=125.8928 (k=1) syz=32132132132132312312
+vx=0.68649 vy=0.28443 E=-0.8435 rmin=0.0176 chor_d=0.02034 at t=68.3777 (k=2) syz=32131321323213212121321
+vx=0.21701 vy=0.56662 E=-1.3955 rmin=0.0007 chor_d=0.02061 at t=112.0911 (k=1) syz=32132132132131231231
+vx=0.39431 vy=0.50169 E=-1.2785 rmin=0.0009 chor_d=0.02063 at t=124.1349 (k=1) syz=32132132132132132312
+
+=== UNIQUE NON-123 HITS IN STABILITY ISLANDS (sorted by k, then LARGEST rmin): 16 ===
+k | stab |      vx      |      vy      |    tau    |     T     |   rmin   |    mu1     |    mu2     | symp_err | canon_root (len)
+1 |  N   |  0.164007271 |  0.546553337 |  25.31957 | 151.91739 |  0.02142 | -26865.917468 | -76.774887 |  2.1e+06 | 121321321321321321321321321321321312312312312312312312312312312321321321321321321321321321321321231231231231231231231231231231321321321321321321321321321321323123123123123123123123123123 (186) [w=186]
+2 |  N   |  0.669243584 |  0.492154117 |  31.43944 | 188.63662 |  0.44086 | 803.588674 | 309779.314677 |  3.8e+08 | 121231212312313123131231232312323123 (36) [w=36]
+2 |  N   |  0.310389107 |  0.507130876 |  27.56013 | 165.36077 |  0.02267 | -31248.054978 | -2998.628954 |  2.0e+08 | 121321321321321321321321321321321312312312312312312312312312312321321321321321321321321321321321231231231231231231231231231231321321321321321321321321321321323123123123123123123123123123 (186) [w=186]
+2 |  N   |  0.570083345 |  0.412640476 |  28.50591 | 171.03546 |  0.00158 | -1359.744948 |   0.256744 |  4.6e+00 | 121321321321321321321312312312312312312321321321321321321321231231231231231231321321321321321321323123123123123123 (114) [w=114]
+3 |  Y   |  0.464445172 |  0.396060015 |  14.89431 |  29.78861 |  0.07947 |  -0.829040 |   1.989599 |  9.8e-06 | 1213213213123123 (16) [w=32]
+3 |  Y   |  0.464445173 |  0.396060015 |   7.44715 |  14.89431 |  0.07947 |  -1.997398 |   1.082106 |  9.7e-06 | 1213213213123123 (16) [w=16]
+3 |  Y   |  0.439165918 |  0.452967643 |  14.33464 |  28.66927 |  0.04970 |   1.553965 |   1.697221 |  9.0e-05 | 1213213213213213123123123123 (28) [w=28]
+3 |  Y   |  0.405915567 |  0.230163126 |  13.86712 |  27.73425 |  0.00834 |   0.096920 |   1.995920 |  8.2e-03 | 121312312132131213213123 (24) [w=48]
+3 |  Y   |  0.405915567 |  0.230163126 |   6.93356 |  13.86712 |  0.00834 |  -1.447036 |   1.999947 |  1.5e-03 | 121312312132131213213123 (24) [w=24]
+3 |  Y   |  0.411292691 |  0.260755101 |  10.37453 |  20.74907 |  0.00549 |   0.957605 |   1.997074 |  1.4e-02 | 12131231213213123 (17) [w=34]
+3 |  Y   |  0.392955493 |  0.097578969 |   3.50185 |   7.00371 |  0.00410 |   1.871092 |   1.996858 |  2.0e-03 | 1213123 (7) [w=14]
+3 |  Y   |  0.392955494 |  0.097578968 |   7.00371 |  14.00742 |  0.00410 |   1.509586 |   1.980400 |  1.4e-02 | 1213123 (7) [w=28]
+3 |  Y   |  0.392955494 |  0.097578968 |  10.50556 |  21.01113 |  0.00410 |   0.922729 |   1.992291 |  6.6e-03 | 1213123 (7) [w=42]
+3 |  Y   |  0.392955494 |  0.097578968 |  14.00742 |  28.01484 |  0.00410 |   0.223552 |   1.994299 |  3.0e-02 | 1213123 (7) [w=56]
+3 |  Y   |  0.414912961 |  0.274618755 |  13.83232 |  27.66465 |  0.00368 |  -0.396661 |   1.999612 |  1.0e-02 | 12131231213213123121321312132131231213213123 (44) [w=44]
+3 |  Y   |  0.398044434 |  0.176138333 |  13.91171 |  27.82341 |  0.00107 |   0.159318 |   1.782756 |  2.9e-01 | 1213123121312312131231213213121321312132131213213123 (52) [w=52]

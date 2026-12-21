@@ -1,0 +1,75 @@
+============================================================================
+RIGOROUS FLINT/Arb KAM STABILITY PROOF: Moth-I-IB1
+  Symmetry k = 4 (R3+R_B quarter-period symmetric (implies R3 at T/2), T = 4*tau_q), prec = 300 bits, Taylor order = 32, threads = 4
+  Initial guess: vx = 0.464445172818, vy = 0.396060014653, tau = 3.723576293757
+============================================================================
+[Phase 0] Adaptive dyadic partition on [0, tau]: M = 21 segments (multiple-shooting dim = 123)
+[Phase 1A] High-precision midpoint multiple-shooting Newton refinement...
+  Newton iter  0: ||F||_inf = 3.623e-11
+  Newton iter  1: ||F||_inf = 7.857e-20
+  Newton iter  2: ||F||_inf = 1.536e-28
+  Newton iter  3: ||F||_inf = 4.429e-46
+  Newton iter  4: ||F||_inf = 1.410e-63
+  Newton iter  5: ||F||_inf = 2.111e-89
+
+[Phase 1B] Rigorous Multiple-Shooting Krawczyk Proof (Existence + Exact R_4 Symmetry)...
+  Rigorous ||Y * F(X_hat)||_inf <= 2.588e-55
+  Krawczyk box radius      = 4.141e-54
+  ||I - Y*DF(B)||_inf     <= 3.059e-42
+  max |K(B)-X_hat| / rad  <= 6.250e-02
+  [CERTIFIED] Unique exact R_4-symmetric periodic orbit EXISTS!
+  vx*                      = [0.4644451728180666818221407827 +/- 1.75e-29]
+  vy*                      = [0.3960600146528147819278081482 +/- 3.80e-29]
+  tau*                     = [3.723576293760530930667042235 +/- 2.79e-28]
+  T*                       = [14.89430517504212372266816894 +/- 1.12e-27]
+  E*                       = [-1.382281438717624942217270745 +/- 2.60e-28]
+
+[Phase 2] Rigorous Collision-Free Tube & Syzygy Word Certification over [0, T*] (84 segments)...
+  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= 0.07446069 > 0
+  [CERTIFIED] Raw syzygy crossings (16):     3213231231231321
+  [CERTIFIED] Cyclic-reduced word (16):      3213231231231321
+  [CERTIFIED] Primitive root (16):           3213231231231321
+  [CERTIFIED] Canonical primitive root (16): 1213213213123123  (NON-123 ROOT!)
+
+[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = 21 segments (tol=7.5e-37, OpenMP)...
+  Fundamental-leg segment 3-jets certified! max coeff radius = 1.541e-30
+  [CERTIFIED] Full-period 4D Poincare Return Map 3-Jet assembled! max coeff radius = 4.221e-14
+
+[Phase 4] Rigorous Symplecticity, Elliptic Spectrum & Order-4 Nonresonance...
+  Symplecticity check: 0 in (M^T J M - J) ? YES (max |entry| <= 9.194e-23)
+  [CERTIFIED] Strictly elliptic & distinct: -2 < mu1 < mu2 < 2
+  mu1                      = [-1.9973984152796446194161 +/- 4.27e-23]
+  mu2                      = [1.0821057672426225198022 +/- 2.65e-23]
+  nu1 = omega1/(2pi)       = [0.4918813053659557602824 +/- 7.21e-23]
+  nu2 = omega2/(2pi)       = [0.15901293890376425081041 +/- 5.90e-24]
+  [CERTIFIED] Order-4 nonresonance holds! min |lam1^k1*lam2^k2 - 1| >= 9.322432e-02 at (-1,3)
+
+[Phase 5] Rigorous Symplectic Diagonalization & Degree-3 Birkhoff Normal Form...
+  Symplectic diagonalization check: C^T J C == i*J ? YES
+  Diagonalization check: D F(0) == diag(lam) ? YES
+  lam1 (Krein +)           = [-0.9986992076398223097081 +/- 5.31e-23] + [0.050989142565756917599 +/- 4.65e-22]*I
+  lam2 (Krein +)           = [0.5410528836213112599011 +/- 1.33e-23] + [0.8409885713403386160158 +/- 3.92e-23]*I
+  c11                      = [3.184045495631 +/- 4.67e-13] + [62.364330003693 +/- 4.78e-13]*I
+  c12                      = [13.067609285193 +/- 6.39e-13] + [255.948823262485 +/- 8.44e-13]*I
+  c21                      = [215.530395503615 +/- 5.56e-13] + [-138.662219641604 +/- 4.58e-13]*I
+  c22                      = [230.545723641803 +/- 2.49e-13] + [-148.322382531498 +/- 7.23e-13]*I
+  d11 = c11/(2pi i lam1)   = [-9.9385193427344 +/- 5.97e-14] + [+/- 1.61e-14]*I
+  d12 = c12/(2pi i lam1)   = [-40.788577871256 +/- 2.46e-13] + [+/- 3.42e-14]*I
+  d21 = c21/(2pi i lam2)   = [-40.7885778712559 +/- 9.31e-14] + [+/- 6.21e-14]*I
+  d22 = c22/(2pi i lam2)   = [-43.6301904410089 +/- 9.65e-14] + [+/- 7.47e-14]*I
+  d12 - d21 (must hit 0)   = [+/- 1.49e-13] + [+/- 9.63e-14]*I
+  det(Re(d)) [cycles]      = [-1230.08859313435 +/- 9.27e-12]
+  det(Re(b)) [radians]     = [-48561.951170114 +/- 7.03e-10]
+  T*|E|^(3/2) [scale-inv]  = [24.2055504120776385997188 +/- 3.50e-24]
+
+============================================================================
+VERDICT FOR Moth-I-IB1 (elapsed: 468.43 s)
+  1. Existence & R_4 Symmetry:  CERTIFIED
+  2. Collision-Free & Topology: CERTIFIED (canonical root = 1213213213123123, len 16)
+  3. Elliptic & Distinct:       CERTIFIED (-2 < mu1 < mu2 < 2)
+  4. Order-4 Nonresonance:      CERTIFIED (margin >= 9.322e-02)
+  5. BNF Symplecticity Check:   CERTIFIED (Im(d_jl) ni 0, d12 - d21 ni 0)
+  6. KAM Twist Non-Degeneracy:  CERTIFIED (0 not in det(D))
+  >>> OVERALL KAM STABILITY:    PROVED RIGOROUSLY! <<<
+============================================================================
+  Certificate saved to: certs/moth1.json

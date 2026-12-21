@@ -1,0 +1,75 @@
+============================================================================
+RIGOROUS FLINT/Arb KAM STABILITY PROOF: Suvakov-Shibayama-8^7-NC1
+  Symmetry k = 2 (EXACT CHOREOGRAPHY, T = 6*tau), prec = 300 bits, Taylor order = 32, threads = 4
+  Initial guess: vx = 0.255430936000, vy = 0.516385839000, tau = 5.840514000000
+============================================================================
+[Phase 0] Adaptive dyadic partition on [0, tau]: M = 23 segments (multiple-shooting dim = 135)
+[Phase 1A] High-precision midpoint multiple-shooting Newton refinement...
+  Newton iter  0: ||F||_inf = 2.453e-06
+  Newton iter  1: ||F||_inf = 5.185e-12
+  Newton iter  2: ||F||_inf = 7.065e-21
+  Newton iter  3: ||F||_inf = 4.286e-30
+  Newton iter  4: ||F||_inf = 2.001e-48
+  Newton iter  5: ||F||_inf = 1.227e-89
+
+[Phase 1B] Rigorous Multiple-Shooting Krawczyk Proof (Existence + Exact R_2 Symmetry)...
+  Rigorous ||Y * F(X_hat)||_inf <= 1.380e-53
+  Krawczyk box radius      = 2.207e-52
+  ||I - Y*DF(B)||_inf     <= 5.073e-42
+  max |K(B)-X_hat| / rad  <= 6.250e-02
+  [CERTIFIED] Unique exact R_2-symmetric periodic orbit EXISTS!
+  vx*                      = [0.2554309356507594625867608828 +/- 6.00e-30]
+  vy*                      = [0.5163858390151142632682697884 +/- 4.38e-29]
+  tau*                     = [5.840514503611231537183718600 +/- 4.01e-28]
+  T*                       = [35.04308702166738922310231160 +/- 2.41e-27]
+  E*                       = [-1.504302107131702223685133676 +/- 4.97e-28]
+
+[Phase 2] Rigorous Collision-Free Tube & Syzygy Word Certification over [0, T*] (138 segments)...
+  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= 0.34515681 > 0
+  [CERTIFIED] Raw syzygy crossings (42):     321321321321321321321321321321321321321321
+  [CERTIFIED] Cyclic-reduced word (42):      321321321321321321321321321321321321321321
+  [CERTIFIED] Primitive root (3):           321
+  [CERTIFIED] Canonical primitive root (3): 123  (root == 123 (Fig-8 topological class))
+
+[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = 23 segments (tol=7.5e-37, OpenMP)...
+  Fundamental-leg segment 3-jets certified! max coeff radius = 6.296e-28
+  [CERTIFIED] Full-period 4D Poincare Return Map 3-Jet assembled! max coeff radius = 4.846e-08
+
+[Phase 4] Rigorous Symplecticity, Elliptic Spectrum & Order-4 Nonresonance...
+  Symplecticity check: 0 in (M^T J M - J) ? YES (max |entry| <= 1.552e-16)
+  [CERTIFIED] Strictly elliptic & distinct: -2 < mu1 < mu2 < 2
+  mu1                      = [-0.277577200528729 +/- 5.21e-16]
+  mu2                      = [1.087062533162455 +/- 3.72e-16]
+  nu1 = omega1/(2pi)       = [0.27216042732019545 +/- 6.62e-18]
+  nu2 = omega2/(2pi)       = [0.15854346509265828 +/- 8.71e-18]
+  [CERTIFIED] Order-4 nonresonance holds! min |lam1^k1*lam2^k2 - 1| >= 1.567632e-01 at (-3,-1)
+
+[Phase 5] Rigorous Symplectic Diagonalization & Degree-3 Birkhoff Normal Form...
+  Symplectic diagonalization check: C^T J C == i*J ? YES
+  Diagonalization check: D F(0) == diag(lam) ? YES
+  lam1 (Krein +)           = [-0.1387886002643647 +/- 6.02e-17] + [-0.99032203067318379 +/- 8.74e-18]*I
+  lam2 (Krein +)           = [0.5435312665812276 +/- 8.56e-17] + [0.8393889219239234 +/- 7.12e-17]*I
+  c11                      = [-6848.52971 +/- 6.70e-6] + [959.78664 +/- 4.80e-6]*I
+  c12                      = [-20198.0288 +/- 5.11e-5] + [2830.65109 +/- 8.57e-6]*I
+  c21                      = [17119.68537 +/- 4.82e-6] + [-11085.54572 +/- 7.25e-6]*I
+  c22                      = [9007.05879 +/- 6.58e-6] + [-5832.35964 +/- 7.68e-6]*I
+  d11 = c11/(2pi i lam1)   = [-1100.629211 +/- 6.44e-7] + [+/- 3.78e-7]*I
+  d12 = c12/(2pi i lam1)   = [-3246.03111 +/- 4.52e-6] + [+/- 9.38e-7]*I
+  d21 = c21/(2pi i lam2)   = [-3246.03111 +/- 4.53e-6] + [+/- 9.62e-7]*I
+  d22 = c22/(2pi i lam2)   = [-1707.811352 +/- 8.12e-7] + [+/- 6.00e-7]*I
+  d12 - d21 (must hit 0)   = [+/- 1.86e-6] + [+/- 1.90e-6]*I
+  det(Re(d)) [cycles]      = [-8657050.9 +/- 0.0252]
+  det(Re(b)) [radians]     = [-3.41766670e+8 +/- 0.340]
+  T*|E|^(3/2) [scale-inv]  = [64.6554223318963868941269 +/- 8.01e-24]
+
+============================================================================
+VERDICT FOR Suvakov-Shibayama-8^7-NC1 (elapsed: 538.50 s)
+  1. Existence & R_2 Symmetry:  CERTIFIED
+  2. Collision-Free & Topology: CERTIFIED (canonical root = 123, len 3)
+  3. Elliptic & Distinct:       CERTIFIED (-2 < mu1 < mu2 < 2)
+  4. Order-4 Nonresonance:      CERTIFIED (margin >= 1.568e-01)
+  5. BNF Symplecticity Check:   CERTIFIED (Im(d_jl) ni 0, d12 - d21 ni 0)
+  6. KAM Twist Non-Degeneracy:  CERTIFIED (0 not in det(D))
+  >>> OVERALL KAM STABILITY:    PROVED RIGOROUSLY! <<<
+============================================================================
+  Certificate saved to: certs/choreo_8_7.json
