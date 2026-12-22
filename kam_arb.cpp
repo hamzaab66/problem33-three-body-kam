@@ -14,17 +14,21 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <string>
 #include <vector>
 #include <chrono>
+#include <mpfr.h>
 #include <omp.h>
 
 using std::string;
 using std::vector;
 using std::array;
 
+static constexpr const char* SOLVER_VERSION = "V2_2026_12_22";
+
 // ----------------------------------------------------------------------------
-// Printing helpers for rigorous Arb/Acb enclosures
+// Printing helpers for rigorous Arb/Acb enclosures and directed rounding
 // ----------------------------------------------------------------------------
 static void print_arb_line(const char* label, const arb_t x, slong digits = 22) {
     printf("  %-24s = ", label);
@@ -43,6 +47,32 @@ static string arb_to_str(const arb_t x, slong digits = 30) {
     string out(s);
     flint_free(s);
     return out;
+}
+
+// Directed-rounding decimal formatters so certified lower bounds NEVER round up
+// and certified upper bounds NEVER round down when printed or exported to JSON.
+static string fmt_lower_f(double x, int decimals) {
+    mpfr_t m; mpfr_init2(m, 64); mpfr_set_d(m, x, MPFR_RNDD);
+    char buf[128];
+    mpfr_snprintf(buf, sizeof(buf), "%.*RDf", decimals, m);
+    mpfr_clear(m);
+    return string(buf);
+}
+
+static string fmt_lower_e(double x, int decimals) {
+    mpfr_t m; mpfr_init2(m, 64); mpfr_set_d(m, x, MPFR_RNDD);
+    char buf[128];
+    mpfr_snprintf(buf, sizeof(buf), "%.*RDe", decimals, m);
+    mpfr_clear(m);
+    return string(buf);
+}
+
+static string fmt_upper_e(double x, int decimals) {
+    mpfr_t m; mpfr_init2(m, 64); mpfr_set_d(m, x, MPFR_RNDU);
+    char buf[128];
+    mpfr_snprintf(buf, sizeof(buf), "%.*RUe", decimals, m);
+    mpfr_clear(m);
+    return string(buf);
 }
 
 // ----------------------------------------------------------------------------
@@ -279,7 +309,8 @@ bool integrate_segment_validated(
         if (ok) {
             for (int k = 0; k < 6; ++k) cur[k] = nxt[k];
             have_T = false;
-            hint_lvl = lvl;
+            double cap = std::max(r_in * 50.0, step_tol * max_v);
+            hint_lvl = (lvl > 0 && r_out <= cap * 1e-4) ? (lvl - 1) : lvl;
             if (enclosures_out) {
                 array<J,6> enc; for (int k=0;k<6;++k) enc[k] = Y[k];
                 enclosures_out->push_back(enc);
@@ -1012,18 +1043,21 @@ int main(int argc, char** argv) {
     arb_mat_neg(IminusYDF, IminusYDF);
     for (int i = 0; i < DIM; ++i) arb_add_ui(arb_mat_entry(IminusYDF, i, i), arb_mat_entry(IminusYDF, i, i), 1, prec);
 
-    // Contraction norm ||I - Y*DF(B)||_inf
-    double contract_norm = 0.0;
+    // Contraction norm ||I - Y*DF(B)||_inf computed with rigorous upward-rounded mag_t arithmetic
+    mag_t contract_mag, row_mag, entry_mag, one_mag;
+    mag_init(contract_mag); mag_init(row_mag); mag_init(entry_mag); mag_init(one_mag);
+    mag_zero(contract_mag);
+    mag_one(one_mag);
     for (int r = 0; r < DIM; ++r) {
-        double row_sum = 0.0;
+        mag_zero(row_mag);
         for (int c = 0; c < DIM; ++c) {
-            mag_t mg; mag_init(mg);
-            arb_get_mag(mg, arb_mat_entry(IminusYDF, r, c));
-            row_sum += mag_get_d(mg);
-            mag_clear(mg);
+            arb_get_mag(entry_mag, arb_mat_entry(IminusYDF, r, c));
+            mag_add(row_mag, row_mag, entry_mag);
         }
-        contract_norm = std::max(contract_norm, row_sum);
+        mag_max(contract_mag, contract_mag, row_mag);
     }
+    bool contract_ok = (mag_cmp(contract_mag, one_mag) < 0);
+    double contract_norm = mag_get_d(contract_mag); // mag_get_d rounds upward in FLINT
 
     // K_delta = -Y*f0 + (I - Y*DF(B)) * dB
     arb_mat_mul(K_delta, IminusYDF, dB, prec);
@@ -1031,23 +1065,30 @@ int main(int argc, char** argv) {
 
     // Check strict interior inclusion K(B) subset int(B) <=> K_delta[i] subset int([-kraw_rad, +kraw_rad])
     bool kraw_ok = true;
-    double max_kraw_ratio = 0.0;
+    mag_t max_ratio_mag, kraw_rad_mag, ratio_mag;
+    mag_init(max_ratio_mag); mag_init(kraw_rad_mag); mag_init(ratio_mag);
+    mag_zero(max_ratio_mag);
+    // Lower bound on kraw_rad for upward-rounded ratio = mag(K_delta) / kraw_rad
+    mag_set_d_lower(kraw_rad_mag, kraw_rad);
     vector<Arb> Xstar(DIM);
     for (int i = 0; i < DIM; ++i) {
         if (!arb_contains_interior(arb_mat_entry(dB, i, 0), arb_mat_entry(K_delta, i, 0))) {
             kraw_ok = false;
         }
-        mag_t mg; mag_init(mg);
-        arb_get_mag(mg, arb_mat_entry(K_delta, i, 0));
-        max_kraw_ratio = std::max(max_kraw_ratio, mag_get_d(mg) / kraw_rad);
-        mag_clear(mg);
+        arb_get_mag(entry_mag, arb_mat_entry(K_delta, i, 0));
+        mag_div(ratio_mag, entry_mag, kraw_rad_mag);
+        mag_max(max_ratio_mag, max_ratio_mag, ratio_mag);
         // Tightened enclosure X* in X_hat + K_delta!
         arb_add(Xstar[i].v, X[i].v, arb_mat_entry(K_delta, i, 0), prec);
     }
+    double max_kraw_ratio = mag_get_d(max_ratio_mag);
+    mag_clear(contract_mag); mag_clear(row_mag); mag_clear(entry_mag); mag_clear(one_mag);
+    mag_clear(max_ratio_mag); mag_clear(kraw_rad_mag); mag_clear(ratio_mag);
+
     printf("  Krawczyk box radius      = %.3e\n", kraw_rad);
-    printf("  ||I - Y*DF(B)||_inf     <= %.3e\n", contract_norm);
-    printf("  max |K(B)-X_hat| / rad  <= %.3e\n", max_kraw_ratio);
-    if (!kraw_ok || !(contract_norm < 1.0)) {
+    printf("  ||I - Y*DF(B)||_inf     <= %s\n", fmt_upper_e(contract_norm, 3).c_str());
+    printf("  max |K(B)-X_hat| / rad  <= %s\n", fmt_upper_e(max_kraw_ratio, 3).c_str());
+    if (!kraw_ok || !contract_ok) {
         fprintf(stderr, "ERROR: Krawczyk inclusion FAILED!\n");
         return 3;
     }
@@ -1136,114 +1177,243 @@ int main(int argc, char** argv) {
 
     // ------------------------------------------------------------------------
     // PHASE 2: RIGOROUS COLLISION-FREE TUBE & SYZYGY TOPOLOGY OVER [0, T*]
+    //   - Uses exact binary substeps (init_nsub = 16) over all N_FULL segments.
+    //   - Intersects adjacent segment endpoints via arb_intersection so every
+    //     segment boundary has a single canonical enclosure (zero double-counting).
+    //   - Groups any unresolved / zero-straddling boundaries (including exact
+    //     symmetry endpoints) into strictly sign-bracketed maximal blocks [a, b),
+    //     certifying uniform strict dq3 sign and a single shared middle-body
+    //     classification across every substep enclosure in the block.
+    //   - Applies Moeckel-Montgomery adjacent pair cancellation (aa -> empty)
+    //     including cyclic removal of both front and back matching symbols.
     // ------------------------------------------------------------------------
     printf("\n[Phase 2] Rigorous Collision-Free Tube & Syzygy Word Certification over [0, T*] (%d segments)...\n", N_FULL);
     fflush(stdout);
 
-    struct SegTopo {
+    struct SegTube {
         bool ok = true;
         double rmin_lo = 1e9;
-        string letters; // crossings strictly inside (t_m, t_{m+1}]
+        vector<array<Jet<0,0>,6>> encs;
+        vector<array<Jet<0,0>,6>> states;
     };
-    vector<SegTopo> seg_topos(N_FULL);
+    vector<SegTube> seg_tubes(N_FULL);
 
     #pragma omp parallel for schedule(dynamic, 1)
     for (int m = 0; m < N_FULL; ++m) {
         Jet<0,0> zin[6], zend[6];
         for (int c = 0; c < 6; ++c) zin[c].set_const(full_nodes[m][c].v);
-        vector<array<Jet<0,0>,6>> encs, states;
-        if (!integrate_segment_validated<0,0>(zin, full_dt[m].v, order, 12, zend, prec, 1e-24, &encs, &states)) {
-            seg_topos[m].ok = false;
+        if (!integrate_segment_validated<0,0>(zin, full_dt[m].v, order, 16, zend, prec, 1e-24,
+                                              &seg_tubes[m].encs, &seg_tubes[m].states)) {
+            seg_tubes[m].ok = false;
             continue;
         }
-        // Verify exact symmetry node consistency: Phi(full_nodes[m]) overlaps full_nodes[m+1]
-        for (int c = 0; c < 6; ++c) {
-            if (!arb_overlaps(zend[c].c[0], full_nodes[m + 1][c].v)) {
-                seg_topos[m].ok = false;
-            }
+        if (seg_tubes[m].encs.empty() || seg_tubes[m].states.size() != seg_tubes[m].encs.size() + 1) {
+            seg_tubes[m].ok = false;
+            continue;
         }
-
-        auto classify_syzygy = [&](const Jet<0,0> Y[6], char& ch) -> bool {
-            // Check strict sign of q2 and q2 - q1 on enclosure Y
-            Arb dq; arb_sub(dq.v, Y[1].c[0], Y[0].c[0], prec);
-            if (arb_is_negative(Y[1].c[0])) { ch = '1'; return true; }
-            if (arb_is_positive(dq.v))      { ch = '2'; return true; }
-            if (arb_is_positive(Y[1].c[0]) && arb_is_negative(dq.v)) { ch = '3'; return true; }
-            return false;
-        };
-
-        for (size_t s = 0; s < encs.size(); ++s) {
-            const auto& Y = encs[s];
-            const auto& stL = states[s];
-            const auto& stR = states[s + 1];
-
+        for (const auto& Y : seg_tubes[m].encs) {
             double rlo = box_rmin_lower(Y.data(), prec);
-            if (rlo <= 0.0) { seg_topos[m].ok = false; break; }
-            seg_topos[m].rmin_lo = std::min(seg_topos[m].rmin_lo, rlo);
-
-            // Fast case: q3 strictly nonzero on entire substep enclosure Y -> ZERO crossings!
-            if (!arb_contains_zero(Y[2].c[0])) continue;
-
-            // Crossing substep: verify strict transversality 0 not in dq3(Y)!
-            Jet<0,0> dY[6];
-            if (!reduced_rhs_jet<0,0>(Y.data(), dY, prec) || arb_contains_zero(dY[2].c[0])) {
-                seg_topos[m].ok = false;
-                break;
-            }
-            bool left_pos  = arb_is_positive(stL[2].c[0]);
-            bool left_neg  = arb_is_negative(stL[2].c[0]);
-            bool right_pos = arb_is_positive(stR[2].c[0]);
-            bool right_neg = arb_is_negative(stR[2].c[0]);
-            bool q3p_pos   = arb_is_positive(dY[2].c[0]);
-            bool q3p_neg   = arb_is_negative(dY[2].c[0]);
-
-            if (m == 0 && s == 0) {
-                if (!q3p_pos || !right_pos) { seg_topos[m].ok = false; break; }
-                char ch = '?';
-                if (!classify_syzygy(Y.data(), ch) || ch != '3') { seg_topos[m].ok = false; break; }
-                seg_topos[m].letters.push_back(ch);
-            } else if (m == N_FULL - 1 && s == encs.size() - 1) {
-                if (!q3p_pos || !left_neg) { seg_topos[m].ok = false; break; }
-            } else if ((left_neg && right_pos && q3p_pos) || (left_pos && right_neg && q3p_neg)) {
-                char ch = '?';
-                if (!classify_syzygy(Y.data(), ch)) { seg_topos[m].ok = false; break; }
-                seg_topos[m].letters.push_back(ch);
-            } else if ((left_neg && !right_neg && q3p_pos) || (left_pos && !right_pos && q3p_neg)) {
-                char ch = '?';
-                if (!classify_syzygy(Y.data(), ch)) { seg_topos[m].ok = false; break; }
-                seg_topos[m].letters.push_back(ch);
-            } else if ((!left_pos && !left_neg) && ((right_pos && q3p_pos) || (right_neg && q3p_neg))) {
-                // Departure from an endpoint syzygy already counted on arrival at previous substep!
-            } else if ((left_pos && right_pos) || (left_neg && right_neg)) {
-                // Y[q3] merely touched 0 by overestimation while endpoints have same sign and dq3 is monotone!
-            } else {
-                seg_topos[m].ok = false;
-                break;
-            }
+            if (rlo <= 0.0) { seg_tubes[m].ok = false; break; }
+            seg_tubes[m].rmin_lo = std::min(seg_tubes[m].rmin_lo, rlo);
         }
     }
 
     double global_rmin_lo = 1e9;
-    string raw_word;
+    size_t N_sub = 0;
+    vector<size_t> seg_start(N_FULL, 0);
     for (int m = 0; m < N_FULL; ++m) {
-        if (!seg_topos[m].ok) {
-            fprintf(stderr, "ERROR: Rigorous collision/topology check failed on segment %d!\n", m);
+        if (!seg_tubes[m].ok) {
+            fprintf(stderr, "ERROR: Rigorous collision/integration check failed on segment %d!\n", m);
             return 4;
         }
-        global_rmin_lo = std::min(global_rmin_lo, seg_topos[m].rmin_lo);
-        raw_word += seg_topos[m].letters;
+        global_rmin_lo = std::min(global_rmin_lo, seg_tubes[m].rmin_lo);
+        seg_start[m] = N_sub;
+        N_sub += seg_tubes[m].encs.size();
     }
 
-    // Cyclic stutter reduction
-    string reduced_word;
-    for (char ch : raw_word) {
-        if (reduced_word.empty() || reduced_word.back() != ch) reduced_word.push_back(ch);
+    // Assemble unified cyclic substep chain with canonical intersected segment boundaries
+    vector<array<Jet<0,0>,6>> Y_all;
+    Y_all.reserve(N_sub);
+    vector<Arb> b_q3(N_sub);
+    vector<bool> is_sym_boundary(N_sub, false);
+
+    for (int m = 0; m < N_FULL; ++m) {
+        const auto& encs = seg_tubes[m].encs;
+        const auto& states = seg_tubes[m].states;
+        size_t base = seg_start[m];
+        for (size_t s = 0; s < encs.size(); ++s) {
+            Y_all.push_back(encs[s]);
+            if (s > 0) {
+                arb_set(b_q3[base + s].v, states[s][2].c[0]);
+            }
+        }
+        // Segment boundary at t_m: rigorous intersection of incoming Phi(full_nodes[prev]) and full_nodes[m]
+        int prev = (m + N_FULL - 1) % N_FULL;
+        const auto& prev_end = seg_tubes[prev].states.back();
+        Arb cap_c;
+        for (int c = 0; c < 6; ++c) {
+            if (!arb_intersection(cap_c.v, prev_end[c].c[0], full_nodes[m][c].v, prec)) {
+                fprintf(stderr, "ERROR: Segment boundary %d coordinate %d enclosures disjoint!\n", m, c);
+                return 4;
+            }
+            if (c == 2) arb_set(b_q3[base].v, cap_c.v);
+        }
+        if (m % M == 0) {
+            is_sym_boundary[base] = true;
+            if (!arb_contains_zero(b_q3[base].v)) {
+                fprintf(stderr, "ERROR: Exact symmetry node %d does not contain q3 = 0!\n", m);
+                return 4;
+            }
+        }
     }
-    while (reduced_word.size() > 1 && reduced_word.front() == reduced_word.back()) reduced_word.pop_back();
+
+    vector<int> b_sign(N_sub, 0);
+    for (size_t i = 0; i < N_sub; ++i) {
+        if (arb_is_positive(b_q3[i].v))      b_sign[i] = +1;
+        else if (arb_is_negative(b_q3[i].v)) b_sign[i] = -1;
+        else                                 b_sign[i] = 0;
+    }
+
+    auto classify_syzygy = [&](const Jet<0,0> Y[6], char& ch) -> bool {
+        Arb dq; arb_sub(dq.v, Y[1].c[0], Y[0].c[0], prec);
+        if (arb_is_negative(Y[1].c[0])) { ch = '1'; return true; }
+        if (arb_is_positive(dq.v))      { ch = '2'; return true; }
+        if (arb_is_positive(Y[1].c[0]) && arb_is_negative(dq.v)) { ch = '3'; return true; }
+        return false;
+    };
+
+    // Require boundary 0 (t = 0) to be exact symmetry endpoint and locate first strict-sign boundary b0
+    if (!is_sym_boundary[0] || b_sign[0] != 0) {
+        fprintf(stderr, "ERROR: t=0 boundary failed exact symmetry q3=0 verification!\n");
+        return 4;
+    }
+    size_t b0 = 1;
+    while (b0 < N_sub && b_sign[b0] == 0) b0++;
+    if (b0 >= N_sub) {
+        fprintf(stderr, "ERROR: No strictly signed q3 boundary found along orbit!\n");
+        return 4;
+    }
+
+    struct CrossingEvent {
+        char letter;
+        bool contains_t0;
+    };
+    vector<CrossingEvent> events;
+    bool topo_ok = true;
+    int total_sym_crossed = 0;
+
+    size_t pos = 0;
+    while (pos < N_sub && topo_ok) {
+        size_t a = (b0 + pos) % N_sub; // guaranteed b_sign[a] != 0
+        size_t len = 1;
+        while (len < N_sub && b_sign[(a + len) % N_sub] == 0) {
+            len++;
+        }
+        if (len >= N_sub) { topo_ok = false; break; }
+        size_t b = (a + len) % N_sub; // guaranteed b_sign[b] != 0
+        int s_start = b_sign[a];
+        int s_end   = b_sign[b];
+
+        bool contains_t0 = false;
+        int sym_hits = 0;
+        bool any_zero_in_Y = (len > 1);
+        for (size_t d = 0; d < len; ++d) {
+            size_t idx = (a + d) % N_sub;
+            if (d > 0) {
+                if (idx == 0) contains_t0 = true;
+                if (is_sym_boundary[idx]) sym_hits++;
+            }
+            if (arb_contains_zero(Y_all[idx][2].c[0])) any_zero_in_Y = true;
+        }
+
+        if (!any_zero_in_Y) {
+            // Single substep strictly away from q3 = 0: must preserve sign, zero crossings
+            if (s_start != s_end || sym_hits != 0) { topo_ok = false; break; }
+        } else {
+            // Active block [a, b): require uniform strict sign of dq3 across ALL substeps in the block
+            int sigma = 0;
+            for (size_t d = 0; d < len; ++d) {
+                size_t idx = (a + d) % N_sub;
+                Jet<0,0> dY[6];
+                if (!reduced_rhs_jet<0,0>(Y_all[idx].data(), dY, prec) || arb_contains_zero(dY[2].c[0])) {
+                    topo_ok = false; break;
+                }
+                int sgn = arb_is_positive(dY[2].c[0]) ? 1 : (arb_is_negative(dY[2].c[0]) ? -1 : 0);
+                if (sgn == 0 || (sigma != 0 && sgn != sigma)) { topo_ok = false; break; }
+                sigma = sgn;
+            }
+            if (!topo_ok) break;
+
+            if (s_start == s_end) {
+                // Strictly monotone on [T_a, T_b] with identical strict signs at both ends => ZERO crossings
+                if (sym_hits != 0) { topo_ok = false; break; }
+            } else if (s_start == -sigma && s_end == sigma) {
+                // Strictly monotone with strict sign bracket -sigma -> +sigma => EXACTLY ONE simple zero!
+                // Require ALL substeps in the block to certify the EXACT SAME middle-body letter!
+                if (sym_hits > 1) { topo_ok = false; break; }
+                char block_ch = 0;
+                for (size_t d = 0; d < len; ++d) {
+                    size_t idx = (a + d) % N_sub;
+                    char ch_d = '?';
+                    if (!classify_syzygy(Y_all[idx].data(), ch_d)) { topo_ok = false; break; }
+                    if (block_ch != 0 && ch_d != block_ch) { topo_ok = false; break; }
+                    block_ch = ch_d;
+                }
+                if (!topo_ok) break;
+                if (contains_t0 && (sigma != +1 || block_ch != '3')) { topo_ok = false; break; }
+                total_sym_crossed += sym_hits;
+                events.push_back({block_ch, contains_t0});
+            } else {
+                // Sign transition contradicts strict derivative sign
+                topo_ok = false; break;
+            }
+        }
+        pos += len;
+    }
+
+    int t0_pos = -1;
+    for (size_t i = 0; i < events.size(); ++i) {
+        if (events[i].contains_t0) {
+            if (t0_pos >= 0) { topo_ok = false; break; }
+            t0_pos = (int)i;
+        }
+    }
+    if (!topo_ok || t0_pos < 0 || total_sym_crossed != n_legs) {
+        fprintf(stderr, "ERROR: Rigorous strict-bracket syzygy topology check FAILED! (topo_ok=%d, t0_pos=%d, sym_crossed=%d/%d)\n",
+                (int)topo_ok, t0_pos, total_sym_crossed, n_legs);
+        return 4;
+    }
+
+    // Rotate events so t=0 crossing ('3') is first, preserving forward chronological order over [0, T*)
+    string raw_word;
+    raw_word.reserve(events.size());
+    for (size_t i = 0; i < events.size(); ++i) {
+        raw_word.push_back(events[(t0_pos + i) % events.size()].letter);
+    }
+
+    // Moeckel-Montgomery cyclic stutter reduction: adjacent pair cancellation (aa -> empty),
+    // including cyclic removal of BOTH matching front and back symbols!
+    string st_red;
+    st_red.reserve(raw_word.size());
+    for (char ch : raw_word) {
+        if (!st_red.empty() && st_red.back() == ch) st_red.pop_back();
+        else st_red.push_back(ch);
+    }
+    size_t r_lo = 0, r_hi = st_red.size();
+    while (r_hi - r_lo >= 2 && st_red[r_lo] == st_red[r_hi - 1]) {
+        r_lo++;
+        r_hi--;
+    }
+    string reduced_word = st_red.substr(r_lo, r_hi - r_lo);
+    if (reduced_word.empty()) {
+        fprintf(stderr, "ERROR: Cyclic-reduced syzygy word is empty!\n");
+        return 4;
+    }
     string prim = primitive_root(reduced_word);
     string canon = canonical_root(prim);
 
-    printf("  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= %.8f > 0\n", global_rmin_lo);
+    printf("  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= %s > 0 (%zu substeps, %d exact sym crossings)\n",
+           fmt_lower_f(global_rmin_lo, 8).c_str(), N_sub, total_sym_crossed);
     printf("  [CERTIFIED] Raw syzygy crossings (%zu):     %s\n", raw_word.size(), raw_word.c_str());
     printf("  [CERTIFIED] Cyclic-reduced word (%zu):      %s\n", reduced_word.size(), reduced_word.c_str());
     printf("  [CERTIFIED] Primitive root (%zu):           %s\n", prim.size(), prim.c_str());
@@ -1255,58 +1425,76 @@ int main(int argc, char** argv) {
     // PHASE 3: RIGOROUS FUNDAMENTAL-LEG 3-JET PROPAGATION & SYMMETRY ASSEMBLY
     //   Exact theorem:
     //     k=3:   P_full = S_3 o H^{-1} o S_3 o H        (2x speedup!)
+    //     k=4:   P_full = (S_3 o H^{-1} o S_B o H)^2    (4x speedup!)
     //     k=1,2: P_full = (S_3 o H^{-1} o S_k o H)^3    (6x speedup!)
     //   where H: (Sigma_3, u0*) -> (Sigma_k, u_tau*) is the fundamental-leg map.
     // ------------------------------------------------------------------------
     double jet3_tol = std::ldexp(1.0, -(int)(prec * 2 / 5));
     if (const char* env_t = getenv("KAM_JET3_TOL")) jet3_tol = atof(env_t);
     const char* cache_dir = getenv("KAM_SEG_CACHE");
-    printf("\n[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = %d segments (tol=%.1e, OpenMP)...\n",
-           M, jet3_tol);
+    printf("\n[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = %d segments (tol=%.1e, cache=%s, OpenMP)...\n",
+           M, jet3_tol, (cache_dir && cache_dir[0]) ? cache_dir : "DISABLED");
     fflush(stdout);
+
+    // Schedule hardest (smallest alpha[m] / closest-approach) segments first for OpenMP load balance
+    vector<int> seg_order(M);
+    for (int m = 0; m < M; ++m) seg_order[m] = m;
+    std::sort(seg_order.begin(), seg_order.end(), [&](int a, int b) {
+        return arf_get_d(arb_midref(alpha[a].v), ARF_RND_NEAR) < arf_get_d(arb_midref(alpha[b].v), ARF_RND_NEAR);
+    });
 
     vector<array<Jet<6,3>, 6>> seg_jets(M);
     bool jets_ok = true;
+    bool used_cache = false;
     int seg_done = 0;
 
     #pragma omp parallel for schedule(dynamic, 1)
-    for (int m = 0; m < M; ++m) {
+    for (int idx_ord = 0; idx_ord < M; ++idx_ord) {
+        int m = seg_order[idx_ord];
         Jet<6,3> zin[6], zend[6];
         for (int c = 0; c < 6; ++c) zin[c].set_var(leg0[m][c].v, c);
         Arb dt_m; arb_mul(dt_m.v, alpha[m].v, tau_star.v, prec);
 
-        // Optional lossless bit-exact segment cache (keyed by exact prec, order, M, sym_k, dt_m & node dump)
+        // Optional lossless bit-exact segment cache: binds solver version, prec, order, M, sym_k,
+        // exact IEEE hex jet3_tol, dt_m, AND all 6 node interval coordinates leg0[m][0..5].
         bool loaded = false;
         string cpath, header_sig;
         if (cache_dir && cache_dir[0]) {
-            char buf[512];
+            char buf[512], tol_hex[64];
             snprintf(buf, sizeof(buf), "%s/seg_%04d.arb", cache_dir, m);
+            snprintf(tol_hex, sizeof(tol_hex), "%a", jet3_tol);
             cpath = buf;
             char* dt_s = arb_dump_str(dt_m.v);
-            char* z0_s = arb_dump_str(leg0[m][0].v);
-            char* z5_s = arb_dump_str(leg0[m][5].v);
-            header_sig = string("V1 ") + std::to_string(prec) + " " + std::to_string(order) + " " +
-                         std::to_string(M) + " " + std::to_string(sym_k) + " " + dt_s + " " + z0_s + " " + z5_s;
-            flint_free(dt_s); flint_free(z0_s); flint_free(z5_s);
-            if (FILE* f = fopen(cpath.c_str(), "r")) {
-                char line[4096];
-                if (fgets(line, sizeof(line), f)) {
-                    size_t ln = strlen(line);
-                    while (ln > 0 && (line[ln-1] == '\n' || line[ln-1] == '\r')) line[--ln] = 0;
-                    if (header_sig == line) {
-                        bool ok_load = true;
-                        for (int c = 0; c < 6 && ok_load; ++c) {
-                            for (int k = 0; k < Jet<6,3>::N && ok_load; ++k) {
-                                if (!fgets(line, sizeof(line), f)) { ok_load = false; break; }
-                                size_t l2 = strlen(line);
-                                while (l2 > 0 && (line[l2-1] == '\n' || line[l2-1] == '\r')) line[--l2] = 0;
-                                if (arb_load_str(zend[c].c[k], line) != 0) ok_load = false;
-                            }
+            header_sig = string(SOLVER_VERSION) + " " + std::to_string(prec) + " " + std::to_string(order) + " " +
+                         std::to_string(M) + " " + std::to_string(sym_k) + " " + tol_hex + " " + dt_s;
+            flint_free(dt_s);
+            for (int c = 0; c < 6; ++c) {
+                char* zc_s = arb_dump_str(leg0[m][c].v);
+                header_sig += " ";
+                header_sig += zc_s;
+                flint_free(zc_s);
+            }
+            std::ifstream fin(cpath);
+            string line;
+            if (fin.is_open() && std::getline(fin, line)) {
+                if (!line.empty() && line.back() == '\r') line.pop_back();
+                if (header_sig == line) {
+                    bool ok_load = true;
+                    for (int c = 0; c < 6 && ok_load; ++c) {
+                        for (int k = 0; k < Jet<6,3>::N && ok_load; ++k) {
+                            if (!std::getline(fin, line)) { ok_load = false; break; }
+                            if (!line.empty() && line.back() == '\r') line.pop_back();
+                            if (arb_load_str(zend[c].c[k], line.c_str()) != 0) ok_load = false;
                         }
-                        if (ok_load) loaded = true;
+                    }
+                    // Verify no unexpected trailing lines
+                    if (ok_load && std::getline(fin, line)) ok_load = false;
+                    if (ok_load) {
+                        loaded = true;
+                        #pragma omp atomic write
+                        used_cache = true;
                     }
                 }
-                fclose(f);
             }
         }
 
@@ -1514,8 +1702,8 @@ int main(int argc, char** argv) {
             mag_clear(mg);
         }
     }
-    printf("  Symplecticity check: 0 in (M^T J M - J) ? %s (max |entry| <= %.3e)\n",
-           symp_ok ? "YES" : "NO", max_symp_mag);
+    printf("  Symplecticity check: 0 in (M^T J M - J) ? %s (max |entry| <= %s)\n",
+           symp_ok ? "YES" : "NO", fmt_upper_e(max_symp_mag, 3).c_str());
     if (!symp_ok) { fprintf(stderr, "ERROR: Symplecticity check FAILED!\n"); return 6; }
 
     // Broucke stability indices mu1, mu2
@@ -1588,8 +1776,8 @@ int main(int argc, char** argv) {
             if (dlo < min_res_dist) { min_res_dist = dlo; worst_k1 = k1; worst_k2 = k2; }
         }
     }
-    printf("  [CERTIFIED] Order-4 nonresonance holds! min |lam1^k1*lam2^k2 - 1| >= %.6e at (%d,%d)\n",
-           min_res_dist, worst_k1, worst_k2);
+    printf("  [CERTIFIED] Order-4 nonresonance holds! min |lam1^k1*lam2^k2 - 1| >= %s at (%d,%d)\n",
+           fmt_lower_e(min_res_dist, 6).c_str(), worst_k1, worst_k2);
     fflush(stdout);
 
     // ------------------------------------------------------------------------
@@ -1899,15 +2087,15 @@ int main(int argc, char** argv) {
     double elapsed = std::chrono::duration<double>(t_end - t_start).count();
 
     printf("\n============================================================================\n");
-    printf("VERDICT FOR %s (elapsed: %.2f s)\n", orb_name.c_str(), elapsed);
-    printf("  1. Existence & R_%d Symmetry:  %s\n", sym_k, kraw_ok ? "CERTIFIED" : "FAILED");
+    printf("VERDICT FOR %s (elapsed: %.2f s, cache: %s)\n", orb_name.c_str(), elapsed, used_cache ? "USED" : "DISABLED");
+    printf("  1. Existence & R_%d Symmetry:  %s\n", sym_k, (kraw_ok && contract_ok) ? "CERTIFIED" : "FAILED");
     printf("  2. Collision-Free & Topology: %s (canonical root = %s, len %zu)\n", "CERTIFIED", canon.c_str(), canon.size());
     printf("  3. Elliptic & Distinct:       CERTIFIED (-2 < mu1 < mu2 < 2)\n");
-    printf("  4. Order-4 Nonresonance:      CERTIFIED (margin >= %.3e)\n", min_res_dist);
+    printf("  4. Order-4 Nonresonance:      CERTIFIED (margin >= %s)\n", fmt_lower_e(min_res_dist, 6).c_str());
     printf("  5. BNF Symplecticity Check:   %s (Im(d_jl) ni 0, d12 - d21 ni 0)\n", bnf_symp_ok ? "CERTIFIED" : "FAILED");
     printf("  6. KAM Twist Non-Degeneracy:  %s (0 not in det(D))\n", twist_nonzero ? "CERTIFIED" : "FAILED");
     printf("  >>> OVERALL KAM STABILITY:    %s <<<\n",
-           (kraw_ok && bnf_symp_ok && twist_nonzero) ? "PROVED RIGOROUSLY!" : "INCOMPLETE / FAILED");
+           (kraw_ok && contract_ok && bnf_symp_ok && twist_nonzero) ? "PROVED RIGOROUSLY!" : "INCOMPLETE / FAILED");
     printf("============================================================================\n");
 
     if (!json_path.empty()) {
@@ -1919,6 +2107,8 @@ int main(int argc, char** argv) {
             else arb_set(tau_reported.v, tau_star.v);
             fprintf(fp, "{\n");
             fprintf(fp, "  \"orbit\": \"%s\",\n", orb_name.c_str());
+            fprintf(fp, "  \"solver_version\": \"%s\",\n", SOLVER_VERSION);
+            fprintf(fp, "  \"used_segment_cache\": %s,\n", used_cache ? "true" : "false");
             fprintf(fp, "  \"symmetry_k\": %d,\n", reported_k);
             fprintf(fp, "  \"quarter_period_brake_symmetry\": %s,\n", (sym_k == 4) ? "true" : "false");
             fprintf(fp, "  \"is_exact_choreography\": %s,\n", (reported_k == 1 || reported_k == 2) ? "true" : "false");
@@ -1926,11 +2116,11 @@ int main(int argc, char** argv) {
             fprintf(fp, "  \"taylor_order\": %d,\n", order);
             fprintf(fp, "  \"segments_fundamental_leg\": %d,\n", M);
             fprintf(fp, "  \"elapsed_seconds\": %.3f,\n", elapsed);
-            fprintf(fp, "  \"proved_kam_stable\": %s,\n", (kraw_ok && bnf_symp_ok && twist_nonzero) ? "true" : "false");
+            fprintf(fp, "  \"proved_kam_stable\": %s,\n", (kraw_ok && contract_ok && bnf_symp_ok && twist_nonzero) ? "true" : "false");
             fprintf(fp, "  \"existence_and_symmetry\": {\n");
-            fprintf(fp, "    \"krawczyk_box_radius\": %.6e,\n", kraw_rad);
-            fprintf(fp, "    \"contraction_norm_upper\": %.6e,\n", contract_norm);
-            fprintf(fp, "    \"inclusion_ratio_upper\": %.6e,\n", max_kraw_ratio);
+            fprintf(fp, "    \"krawczyk_box_radius\": %s,\n", fmt_upper_e(kraw_rad, 6).c_str());
+            fprintf(fp, "    \"contraction_norm_upper\": %s,\n", fmt_upper_e(contract_norm, 6).c_str());
+            fprintf(fp, "    \"inclusion_ratio_upper\": %s,\n", fmt_upper_e(max_kraw_ratio, 6).c_str());
             fprintf(fp, "    \"vx\": \"%s\",\n", arb_to_str(vx_star.v, 45).c_str());
             fprintf(fp, "    \"vy\": \"%s\",\n", arb_to_str(vy_star.v, 45).c_str());
             fprintf(fp, "    \"tau\": \"%s\",\n", arb_to_str(tau_reported.v, 45).c_str());
@@ -1939,7 +2129,7 @@ int main(int argc, char** argv) {
             fprintf(fp, "    \"T_scale_invariant\": \"%s\"\n", arb_to_str(T_si.v, 35).c_str());
             fprintf(fp, "  },\n");
             fprintf(fp, "  \"topology\": {\n");
-            fprintf(fp, "    \"rmin_lower_bound\": %.10f,\n", global_rmin_lo);
+            fprintf(fp, "    \"rmin_lower_bound\": %s,\n", fmt_lower_f(global_rmin_lo, 10).c_str());
             fprintf(fp, "    \"raw_word\": \"%s\",\n", raw_word.c_str());
             fprintf(fp, "    \"reduced_word\": \"%s\",\n", reduced_word.c_str());
             fprintf(fp, "    \"primitive_root\": \"%s\",\n", prim.c_str());
@@ -1948,12 +2138,12 @@ int main(int argc, char** argv) {
             fprintf(fp, "    \"is_non_123\": %s\n", (canon != "123") ? "true" : "false");
             fprintf(fp, "  },\n");
             fprintf(fp, "  \"linear_stability\": {\n");
-            fprintf(fp, "    \"symplecticity_max_err\": %.6e,\n", max_symp_mag);
+            fprintf(fp, "    \"symplecticity_max_err\": %s,\n", fmt_upper_e(max_symp_mag, 6).c_str());
             fprintf(fp, "    \"mu1\": \"%s\",\n", arb_to_str(mu1.v, 30).c_str());
             fprintf(fp, "    \"mu2\": \"%s\",\n", arb_to_str(mu2.v, 30).c_str());
             fprintf(fp, "    \"nu1\": \"%s\",\n", arb_to_str(nu1.v, 30).c_str());
             fprintf(fp, "    \"nu2\": \"%s\",\n", arb_to_str(nu2.v, 30).c_str());
-            fprintf(fp, "    \"order4_nonresonance_margin_lower\": %.10e,\n", min_res_dist);
+            fprintf(fp, "    \"order4_nonresonance_margin_lower\": %s,\n", fmt_lower_e(min_res_dist, 10).c_str());
             fprintf(fp, "    \"worst_resonance_vector\": [%d, %d]\n", worst_k1, worst_k2);
             fprintf(fp, "  },\n");
             fprintf(fp, "  \"birkhoff_normal_form\": {\n");

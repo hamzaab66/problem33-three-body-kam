@@ -103,6 +103,28 @@
 - **Independent Precision/Order/Mesh Replays**:
   - `Moth-I-IB1-replay` (`prec=256, order=30, tol=1e-28`, 506.8 s): Independently certified Phases 1A, 1B, 2, 3, and 4 identically (`canonical_primitive_root = 1213213213123123`, overlapping `vx*, vy*, T*, mu1, mu2, nu1, nu2`), while the looser `1e-28` local tolerance produced `det(Re(D)) = [+/- 3.75e+3]` (enclosing `-1230.09` but not excluding zero, confirming why our primary proof's default `1e-36` tolerance was required for the 12-digit certified twist).
   - `Figure-8-replay` (`certs/fig8_replay.json`, `prec=320, order=28, max_seg_dt=0.20, M=6`, 158.4 s): Full unconditional KAM proof at distinct precision, Taylor order, and shooting partition, certifying $\det(\operatorname{Re} D) = [-15.303079316589402562 \pm 4.25 \times 10^{-19}]$ and $|d_{12} - d_{21}| \le 5.67 \times 10^{-25}$.
-- **Final Audit & Redacted Trace Export**:
-  - `python3 audit_certs.py "certs/*.json"` passed all 5 certificates (`choreo_8_7.json`, `fig8.json`, `fig8_replay.json`, `moth1.json`, `moth2.json`), certifying both the strict non-cover separation $T_{\mathrm{s.i.}}(8^7) - 7 T_{\mathrm{s.i.}}(\text{Fig-8}) < 0$ and 15/15 interval overlap between `Figure-8` and `Figure-8-replay`.
-  - Exported 31 chronological redacted task logs to `trace/trajectory_redacted.jsonl` via `export_trace.py` and verified zero private paths, tokens, emails, or UUIDs across the repository.
+- **Final Audit & Redacted Trace Export (V1)**:
+  - `python3 audit_certs.py "certs/*.json"` passed all 5 certificates (`choreo_8_7.json`, `fig8.json`, `fig8_replay.json`, `moth1.json`, `moth2.json`).
+
+## 2026-12-22 — Phase 5: Reviewer Revision Fixes (`V2_2026_12_22`) & Complete Uncached Regeneration
+Addressed every technical point raised in the Physics Commons maintainer review on Issue #4760:
+1. **Tightened Phase 2 Syzygy Topology Certification (`kam_arb.cpp`)**:
+   - Switched Phase 2 to exact binary substeps (`init_nsub = 16`) and unified all $N_{\mathrm{FULL}}$ segments into one global cyclic substep chain with canonical segment-boundary enclosures computed via `arb_intersection` across all 6 coordinates (preventing double-counting at segment boundaries).
+   - Replaced endpoint heuristics with maximal strictly sign-bracketed blocks $[T_a, T_b]$ ($s_L \ne 0$, $s_R \ne 0$), requiring uniform strict $\dot{q}_3$ sign $\sigma$ and a single shared middle-body classification across every substep enclosure in every crossing block (and verifying all $n_{\mathrm{legs}}$ exact symmetry leg endpoints lie in distinct transverse crossing blocks).
+   - Replaced run-collapsing stutter reduction with **Moeckel–Montgomery adjacent pair cancellation** ($aa \to \varepsilon$ linear stack + cyclic removal of both matching front and back symbols), independently verified in `audit_certs.py` (with unit tests for `1221`, `12223`, `12321`, `1231`, `112321`).
+2. **Upward-Rounded Krawczyk Norms & Directed-Rounding Export (`kam_arb.cpp`, `build_report.py`)**:
+   - Replaced IEEE `double` row accumulation of $\|I - Y\,DF(B)\|_\infty$ with pure upward-rounded FLINT `mag_t` arithmetic (`mag_add`, `mag_max`, `mag_cmp < 1`, plus `mag_div` for `inclusion_ratio_upper`).
+   - Added MPFR directed-rounding formatters (`MPFR_RNDD` for lower bounds, `MPFR_RNDU` for upper bounds) in `kam_arb.cpp` and rigorously widened FLINT ball display + `ROUND_FLOOR` lower bounds in `build_report.py`.
+3. **Hardened Cache Header & End-to-End Uncached Moth II Run (`kam_arb.cpp`, `jet_arb.hpp`)**:
+   - Hardened `KAM_SEG_CACHE` header to bind `SOLVER_VERSION`, `prec`, `order`, `M`, `sym_k`, IEEE-hex `jet3_tol`, `dt_m`, and all six `leg0[m][0..5]` node dumps with full EOF validation; added `"solver_version"` and `"used_segment_cache"` to JSON certificates.
+   - Added exact-zero operand skips in `jet_arb.hpp`, adaptive `hint_lvl` recovery after close approaches, and hardest-first (`alpha[m]` ascending) OpenMP segment scheduling, enabling **Moth II** (`prec=256, order=32, tol=1e-33`) to complete **end-to-end with caching disabled in 474.43 s** on 4 CPU cores.
+   - Regenerated **all 5 certificates** with `KAM_SEG_CACHE` unset (`used_segment_cache: false`):
+     - `certs/fig8.json`: 67.3 s, `rmin >= 0.6663919081`, `ord4 >= 0.052915364648`, `det(D) = [-15.3030793165894026 +/- 5.26e-17]`
+     - `certs/fig8_replay.json`: 155.6 s, `rmin >= 0.6790744094`, `det(D) = [-15.30307931658940256157584 +/- 8.21e-24]`
+     - `certs/choreo_8_7.json`: 485.3 s, `rmin >= 0.3487710827`, `ord4 >= 0.15676317998`, `det(D) = [-8657050.9 +/- 0.0252]`
+     - `certs/moth1.json`: 422.8 s, `rmin >= 0.0759607198`, `ord4 >= 0.093224315615`, `det(D) = [-1230.08859313435 +/- 9.28e-12]`
+     - `certs/moth2.json`: 474.4 s, `rmin >= 0.0480617012`, `ord4 >= 0.1244496365`, `det(D) = [-8.62e+4 +/- 51.4]`
+   - `python3 audit_certs.py "certs/*.json"` passed 5/5 uncached certificates (including Moeckel–Montgomery word audit, $8^7$ non-cover separation, and 15/15 Figure-8 replay overlap).
+4. **Fixed `verify_bnf_numeric.py` Line 70 & Re-ran Cross-Checks**:
+   - Added missing `- 2.0 * p0_off` in the diagonal second difference `P2[:, i, i]`.
+   - Re-ran across all 4 orbits: `det(Re D)` agrees to **0.14%–0.44%** (`0.14%` Fig-8, `0.44%` Moth I, `0.41%` Moth II, `0.17%` $8^7$), and individual entries $d_{jl}$ agree to **0.001%–1.06%** on all entries except Moth II's small diagonal $d_{11}$ (**5.24%** relative diff, consistent with float64 third-difference noise).

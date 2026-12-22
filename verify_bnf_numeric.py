@@ -61,13 +61,14 @@ if __name__ == "__main__":
     M = np.zeros((4, 4))
     P2 = np.zeros((4, 4, 4)) # symmetric tensor: P(x) = M x + 1/2 P2 x^2 + 1/6 P3 x^3
     P3 = np.zeros((4, 4, 4, 4))
+    p0_off = ev((0, 0, 0, 0))
     for i in range(4):
         ep = [0]*4; ep[i] = 1
         em = [0]*4; em[i] = -1
         ep2 = [0]*4; ep2[i] = 2
         em2 = [0]*4; em2[i] = -2
         M[:, i] = (ev(tuple(ep)) - ev(tuple(em))) / (2*eps)
-        P2[:, i, i] = (ev(tuple(ep)) + ev(tuple(em))) / (eps**2)
+        P2[:, i, i] = (ev(tuple(ep)) - 2.0 * p0_off + ev(tuple(em))) / (eps**2)
         P3[:, i, i, i] = (ev(tuple(ep2)) - 2*ev(tuple(ep)) + 2*ev(tuple(em)) - ev(tuple(em2))) / (2*eps**3)
     for i in range(4):
         for j in range(i+1, 4):

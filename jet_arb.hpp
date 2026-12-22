@@ -211,6 +211,7 @@ inline void jet_addmul(Jet<NVAR,MAXDEG>& out, const Jet<NVAR,MAXDEG>& a, const J
     const auto& tbl = JetTable<NVAR,MAXDEG>::instance();
     for (int k = 0; k < Jet<NVAR,MAXDEG>::N; ++k) {
         for (const auto& p : tbl.mul_pairs[k]) {
+            if (arb_is_zero(a.c[p.first]) || arb_is_zero(b.c[p.second])) continue;
             arb_addmul(out.c[k], a.c[p.first], b.c[p.second], prec);
         }
     }
@@ -221,6 +222,7 @@ inline void jet_submul(Jet<NVAR,MAXDEG>& out, const Jet<NVAR,MAXDEG>& a, const J
     const auto& tbl = JetTable<NVAR,MAXDEG>::instance();
     for (int k = 0; k < Jet<NVAR,MAXDEG>::N; ++k) {
         for (const auto& p : tbl.mul_pairs[k]) {
+            if (arb_is_zero(a.c[p.first]) || arb_is_zero(b.c[p.second])) continue;
             arb_submul(out.c[k], a.c[p.first], b.c[p.second], prec);
         }
     }
@@ -234,10 +236,12 @@ inline void jet_sqr(Jet<NVAR,MAXDEG>& out, const Jet<NVAR,MAXDEG>& a, slong prec
     for (int k = 0; k < Jet<NVAR,MAXDEG>::N; ++k) {
         arb_zero(tmp.c[k]);
         for (int d : tbl.sqr_diag[k]) {
+            if (arb_is_zero(a.c[d])) continue;
             arb_sqr(t, a.c[d], prec);
             arb_add(tmp.c[k], tmp.c[k], t, prec);
         }
         for (const auto& p : tbl.sqr_off[k]) {
+            if (arb_is_zero(a.c[p.first]) || arb_is_zero(a.c[p.second])) continue;
             arb_mul(t, a.c[p.first], a.c[p.second], prec);
             arb_mul_2exp_si(t, t, 1);
             arb_add(tmp.c[k], tmp.c[k], t, prec);
@@ -253,6 +257,7 @@ inline void jet_mul_noalias(Jet<NVAR,MAXDEG>& out, const Jet<NVAR,MAXDEG>& a, co
     for (int k = 0; k < Jet<NVAR,MAXDEG>::N; ++k) {
         arb_zero(out.c[k]);
         for (const auto& p : tbl.mul_pairs[k]) {
+            if (arb_is_zero(a.c[p.first]) || arb_is_zero(b.c[p.second])) continue;
             arb_addmul(out.c[k], a.c[p.first], b.c[p.second], prec);
         }
     }
@@ -263,10 +268,12 @@ inline void jet_addsqr(Jet<NVAR,MAXDEG>& out, const Jet<NVAR,MAXDEG>& a, arb_t t
     const auto& tbl = JetTable<NVAR,MAXDEG>::instance();
     for (int k = 0; k < Jet<NVAR,MAXDEG>::N; ++k) {
         for (int d : tbl.sqr_diag[k]) {
+            if (arb_is_zero(a.c[d])) continue;
             arb_sqr(t, a.c[d], prec);
             arb_add(out.c[k], out.c[k], t, prec);
         }
         for (const auto& p : tbl.sqr_off[k]) {
+            if (arb_is_zero(a.c[p.first]) || arb_is_zero(a.c[p.second])) continue;
             arb_mul(t, a.c[p.first], a.c[p.second], prec);
             arb_mul_2exp_si(t, t, 1);
             arb_add(out.c[k], out.c[k], t, prec);
@@ -280,10 +287,13 @@ inline void jet_addmul_2(Jet<NVAR,MAXDEG>& out, const Jet<NVAR,MAXDEG>& a, const
     for (int k = 0; k < Jet<NVAR,MAXDEG>::N; ++k) {
         arb_zero(t);
         for (const auto& p : tbl.mul_pairs[k]) {
+            if (arb_is_zero(a.c[p.first]) || arb_is_zero(b.c[p.second])) continue;
             arb_addmul(t, a.c[p.first], b.c[p.second], prec);
         }
-        arb_mul_2exp_si(t, t, 1);
-        arb_add(out.c[k], out.c[k], t, prec);
+        if (!arb_is_zero(t)) {
+            arb_mul_2exp_si(t, t, 1);
+            arb_add(out.c[k], out.c[k], t, prec);
+        }
     }
 }
 

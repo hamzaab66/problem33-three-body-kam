@@ -14,8 +14,8 @@ RIGOROUS FLINT/Arb KAM STABILITY PROOF: Figure-8
 [Phase 1B] Rigorous Multiple-Shooting Krawczyk Proof (Existence + Exact R_2 Symmetry)...
   Rigorous ||Y * F(X_hat)||_inf <= 1.045e-50
   Krawczyk box radius      = 6.682e-48
-  ||I - Y*DF(B)||_inf     <= 1.678e-43
-  max |K(B)-X_hat| / rad  <= 1.564e-03
+  ||I - Y*DF(B)||_inf     <= 1.679e-43
+  max |K(B)-X_hat| / rad  <= 1.565e-03
   [CERTIFIED] Unique exact R_2-symmetric periodic orbit EXISTS!
   vx*                      = [0.3471168881189269382427769203 +/- 2.04e-29]
   vy*                      = [0.5327249453880302292620279877 +/- 8.08e-30]
@@ -24,18 +24,19 @@ RIGOROUS FLINT/Arb KAM STABILITY PROOF: Figure-8
   E*                       = [-1.287141995631857705040953793 +/- 2.69e-28]
 
 [Phase 2] Rigorous Collision-Free Tube & Syzygy Word Certification over [0, T*] (24 segments)...
-  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= 0.65801419 > 0
+  [CERTIFIED] Collision-free over [0, T*]: min r_ij >= 0.66639190 > 0 (435 substeps, 6 exact sym crossings)
   [CERTIFIED] Raw syzygy crossings (6):     321321
   [CERTIFIED] Cyclic-reduced word (6):      321321
   [CERTIFIED] Primitive root (3):           321
   [CERTIFIED] Canonical primitive root (3): 123  (root == 123 (Fig-8 topological class))
 
-[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = 4 segments (tol=2.0e-31, OpenMP)...
+[Phase 3] Rigorous Fundamental-Leg 6-var 3-Jet Propagation across M = 4 segments (tol=2.0e-31, cache=DISABLED, OpenMP)...
+    Phase 3 progress: 4 / 4 segments done
   Fundamental-leg segment 3-jets certified! max coeff radius = 9.115e-29
   [CERTIFIED] Full-period 4D Poincare Return Map 3-Jet assembled! max coeff radius = 7.451e-20
 
 [Phase 4] Rigorous Symplecticity, Elliptic Spectrum & Order-4 Nonresonance...
-  Symplecticity check: 0 in (M^T J M - J) ? YES (max |entry| <= 2.386e-26)
+  Symplecticity check: 0 in (M^T J M - J) ? YES (max |entry| <= 2.387e-26)
   [CERTIFIED] Strictly elliptic & distinct: -2 < mu1 < mu2 < 2
   mu1                      = [-0.595193335037425897369939 +/- 4.69e-25]
   mu2                      = [1.99719996418407677703050 +/- 1.28e-24]
@@ -62,11 +63,11 @@ RIGOROUS FLINT/Arb KAM STABILITY PROOF: Figure-8
   T*|E|^(3/2) [scale-inv]  = [9.23768125072454969617021 +/- 4.44e-25]
 
 ============================================================================
-VERDICT FOR Figure-8 (elapsed: 59.43 s)
+VERDICT FOR Figure-8 (elapsed: 67.34 s, cache: DISABLED)
   1. Existence & R_2 Symmetry:  CERTIFIED
   2. Collision-Free & Topology: CERTIFIED (canonical root = 123, len 3)
   3. Elliptic & Distinct:       CERTIFIED (-2 < mu1 < mu2 < 2)
-  4. Order-4 Nonresonance:      CERTIFIED (margin >= 5.292e-02)
+  4. Order-4 Nonresonance:      CERTIFIED (margin >= 5.291536e-02)
   5. BNF Symplecticity Check:   CERTIFIED (Im(d_jl) ni 0, d12 - d21 ni 0)
   6. KAM Twist Non-Degeneracy:  CERTIFIED (0 not in det(D))
   >>> OVERALL KAM STABILITY:    PROVED RIGOROUSLY! <<<

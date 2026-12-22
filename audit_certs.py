@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Independent Python/FLINT (python-flint) auditor for kam_arb JSON certificates.
-Verifies all interval inequalities, algebraic identities, non-cover separation
-(for 8^7 vs 7x Figure-8), order-4 nonresonance, BNF symplecticity, and twist
-non-degeneracy directly from the saved certified interval strings."""
+Verifies all interval inequalities, algebraic identities, Moeckel-Montgomery
+pair-cancellation syzygy reduction and canonical root, non-cover separation
+(8^7 vs 7x Figure-8), replay interval overlap, order-4 nonresonance, BNF
+symplecticity, twist non-degeneracy, and uncached provenance."""
 import glob
 import json
-import os
-import re
 import sys
 from flint import arb, acb, ctx
 
@@ -26,6 +25,44 @@ def parse_arb(s: str) -> arb:
         return arb(inner)
     return arb(s)
 
+def moeckel_montgomery_reduce(raw: str) -> str:
+    """Adjacent pair cancellation (aa -> empty) + cyclic front/back pair removal."""
+    st = []
+    for ch in raw:
+        if st and st[-1] == ch:
+            st.pop()
+        else:
+            st.append(ch)
+    lo, hi = 0, len(st)
+    while hi - lo >= 2 and st[lo] == st[hi - 1]:
+        lo += 1
+        hi -= 1
+    return "".join(st[lo:hi])
+
+def primitive_root(w: str) -> str:
+    n = len(w)
+    for d in range(1, n + 1):
+        if n % d == 0 and w[:d] * (n // d) == w:
+            return w[:d]
+    return w
+
+def canonical_root(p: str) -> str:
+    perms = [
+        {"1": "1", "2": "2", "3": "3"},
+        {"1": "1", "2": "3", "3": "2"},
+        {"1": "2", "2": "1", "3": "3"},
+        {"1": "2", "2": "3", "3": "1"},
+        {"1": "3", "2": "1", "3": "2"},
+        {"1": "3", "2": "2", "3": "1"},
+    ]
+    cands = []
+    for base in (p, p[::-1]):
+        for pm in perms:
+            t = "".join(pm[c] for c in base)
+            for rot in range(len(t)):
+                cands.append(t[rot:] + t[:rot])
+    return min(cands)
+
 def audit_one(path: str) -> dict:
     with open(path) as f:
         d = json.load(f)
@@ -34,6 +71,9 @@ def audit_one(path: str) -> dict:
     tp = d["topology"]
     ls = d["linear_stability"]
     bnf = d["birkhoff_normal_form"]
+
+    # 0. Provenance: must be uncached end-to-end run
+    assert d.get("used_segment_cache") is False, f"{path}: certificate used segment cache!"
 
     vx = parse_arb(ex["vx"])
     vy = parse_arb(ex["vy"])
@@ -55,9 +95,17 @@ def audit_one(path: str) -> dict:
     assert ex["contraction_norm_upper"] < 1.0, "Krawczyk contraction norm >= 1"
     assert ex["inclusion_ratio_upper"] < 1.0, "Krawczyk inclusion ratio >= 1"
 
-    # 2. Collision-free & topology checks
+    # 2. Collision-free & Moeckel-Montgomery syzygy topology checks
     assert tp["rmin_lower_bound"] > 0.0, "Collision-free bound failed"
-    assert len(tp["canonical_primitive_root"]) > 0, "Empty syzygy root"
+    red_chk = moeckel_montgomery_reduce(tp["raw_word"])
+    assert red_chk == tp["reduced_word"], f"Moeckel-Montgomery reduced_word mismatch: {red_chk} != {tp['reduced_word']}"
+    assert len(red_chk) > 0, "Empty reduced syzygy word"
+    prim_chk = primitive_root(red_chk)
+    assert prim_chk == tp["primitive_root"], f"primitive_root mismatch: {prim_chk} != {tp['primitive_root']}"
+    canon_chk = canonical_root(prim_chk)
+    assert canon_chk == tp["canonical_primitive_root"], f"canonical_root mismatch: {canon_chk} != {tp['canonical_primitive_root']}"
+    assert tp["canonical_root_length"] == len(canon_chk)
+    assert tp["is_non_123"] is (canon_chk != "123")
 
     # 3. Linear stability & independent order-4 nonresonance audit
     mu1 = parse_arb(ls["mu1"])
@@ -82,6 +130,7 @@ def audit_one(path: str) -> dict:
                 g = abs(val)
                 if g < min_gap:
                     min_gap = g
+    assert arb(str(ls["order4_nonresonance_margin_lower"])) <= min_gap.upper(), "Exported ord-4 lower bound exceeds certified gap!"
 
     # 4. BNF symplecticity & KAM twist non-degeneracy audit
     d11 = acb(parse_arb(bnf["d11_re"]), parse_arb(bnf["d11_im"]))
@@ -115,19 +164,23 @@ def audit_one(path: str) -> dict:
     }
 
 def main():
-    paths = sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else "certs/*.json"))
+    args = sys.argv[1:] if len(sys.argv) > 1 else ["certs/*.json"]
+    paths = []
+    for a in args:
+        matched = sorted(glob.glob(a))
+        paths.extend(matched if matched else [a])
     if not paths:
         print("No certificates found.")
         sys.exit(1)
     results = {}
-    print(f"Auditing {len(paths)} rigorous FLINT/Arb KAM certificates...")
+    print(f"Auditing {len(paths)} uncached rigorous FLINT/Arb KAM certificates...")
     for p in paths:
         res = audit_one(p)
         results[res["orbit"]] = res
         print(f"  [PASS] {res['orbit']:26s} | k={res['k']} | root_len={res['root_len']:2d} | "
               f"non123={str(res['non_123']):5s} | det(D)={res['det_D'].str(12)} | {res['elapsed']:.1f}s")
 
-    # Cross-orbit check: if both Figure-8 and 8^7 exist, certify 8^7 != 7x Figure-8!
+    # Cross-orbit check: certify 8^7 != 7x Figure-8
     fig8 = results.get("Figure-8")
     c87 = results.get("Suvakov-Shibayama-8^7-NC1")
     if fig8 and c87:
@@ -135,7 +188,7 @@ def main():
         assert not diff_Tsi.contains(0), "8^7 Tsi overlaps 7 * Fig8 Tsi!"
         print(f"\n  [CERTIFIED NON-COVER] T_si(8^7) - 7*T_si(Fig-8) = {diff_Tsi.str(14)} < 0 (strictly disjoint!)")
 
-    # Cross-replay interval overlap check (e.g. Moth-I-IB1 vs Moth-I-IB1-replay)
+    # Cross-replay interval overlap check
     for name, rep in results.items():
         if name.endswith("-replay"):
             base_name = name[:-7]

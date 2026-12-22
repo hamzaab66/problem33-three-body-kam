@@ -1,16 +1,19 @@
 {
   "orbit": "Suvakov-Shibayama-8^7-NC1",
+  "solver_version": "V2_2026_12_22",
+  "used_segment_cache": false,
   "symmetry_k": 2,
+  "quarter_period_brake_symmetry": false,
   "is_exact_choreography": true,
   "precision_bits": 300,
   "taylor_order": 32,
   "segments_fundamental_leg": 23,
-  "elapsed_seconds": 538.497,
+  "elapsed_seconds": 485.259,
   "proved_kam_stable": true,
   "existence_and_symmetry": {
-    "krawczyk_box_radius": 2.207221e-52,
-    "contraction_norm_upper": 5.073281e-42,
-    "inclusion_ratio_upper": 6.250000e-02,
+    "krawczyk_box_radius": 2.207236e-52,
+    "contraction_norm_upper": 5.073282e-42,
+    "inclusion_ratio_upper": 6.250001e-02,
     "vx": "[0.255430935650759462586760882805994473489043942 +/- 6.54e-47]",
     "vy": "[0.516385839015114263268269788443712576373195683 +/- 3.96e-46]",
     "tau": "[5.84051450361123153718371859959989718918537849 +/- 5.00e-45]",
@@ -19,7 +22,7 @@
     "T_scale_invariant": "[64.655422331896386894126907991021636 +/- 6.17e-35]"
   },
   "topology": {
-    "rmin_lower_bound": 0.3451568112,
+    "rmin_lower_bound": 0.3487710827,
     "raw_word": "321321321321321321321321321321321321321321",
     "reduced_word": "321321321321321321321321321321321321321321",
     "primitive_root": "321",
@@ -33,7 +36,7 @@
     "mu2": "[1.087062533162455 +/- 3.72e-16]",
     "nu1": "[0.27216042732019545 +/- 6.62e-18]",
     "nu2": "[0.15854346509265828 +/- 8.71e-18]",
-    "order4_nonresonance_margin_lower": 1.5676317999e-01,
+    "order4_nonresonance_margin_lower": 1.5676317998e-01,
     "worst_resonance_vector": [-3, -1]
   },
   "birkhoff_normal_form": {

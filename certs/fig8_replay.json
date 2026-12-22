@@ -1,17 +1,19 @@
 {
   "orbit": "Figure-8-replay",
+  "solver_version": "V2_2026_12_22",
+  "used_segment_cache": false,
   "symmetry_k": 2,
   "quarter_period_brake_symmetry": false,
   "is_exact_choreography": true,
   "precision_bits": 320,
   "taylor_order": 28,
   "segments_fundamental_leg": 6,
-  "elapsed_seconds": 158.372,
+  "elapsed_seconds": 155.646,
   "proved_kam_stable": true,
   "existence_and_symmetry": {
-    "krawczyk_box_radius": 7.596454e-61,
-    "contraction_norm_upper": 5.926811e-57,
-    "inclusion_ratio_upper": 2.606670e-03,
+    "krawczyk_box_radius": 7.596455e-61,
+    "contraction_norm_upper": 5.926812e-57,
+    "inclusion_ratio_upper": 2.606671e-03,
     "vx": "[0.347116888118926938242776920320300866247407337 +/- 1.71e-46]",
     "vy": "[0.532724945388030229262027987691926270354911090 +/- 1.89e-46]",
     "tau": "[1.05431899715436861293150005566117451054877498 +/- 4.99e-45]",
@@ -20,7 +22,7 @@
     "T_scale_invariant": "[9.2376812507245496961702104423909692 +/- 1.75e-35]"
   },
   "topology": {
-    "rmin_lower_bound": 0.6736632045,
+    "rmin_lower_bound": 0.6790744094,
     "raw_word": "321321",
     "reduced_word": "321321",
     "primitive_root": "321",
@@ -34,7 +36,7 @@
     "mu2": "[1.99719996418407677703049875478 +/- 4.28e-30]",
     "nu1": "[0.298092529004750122423759217553 +/- 2.45e-31]",
     "nu2": "[0.0084227247081313779825595700620 +/- 6.08e-32]",
-    "order4_nonresonance_margin_lower": 5.2915364649e-02,
+    "order4_nonresonance_margin_lower": 5.2915364648e-02,
     "worst_resonance_vector": [0, -1]
   },
   "birkhoff_normal_form": {

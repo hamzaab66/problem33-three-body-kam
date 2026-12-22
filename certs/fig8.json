@@ -1,11 +1,14 @@
 {
   "orbit": "Figure-8",
+  "solver_version": "V2_2026_12_22",
+  "used_segment_cache": false,
   "symmetry_k": 2,
+  "quarter_period_brake_symmetry": false,
   "is_exact_choreography": true,
   "precision_bits": 256,
   "taylor_order": 32,
   "segments_fundamental_leg": 4,
-  "elapsed_seconds": 59.434,
+  "elapsed_seconds": 67.341,
   "proved_kam_stable": true,
   "existence_and_symmetry": {
     "krawczyk_box_radius": 6.681912e-48,
@@ -19,7 +22,7 @@
     "T_scale_invariant": "[9.2376812507245496961702104423909692 +/- 1.75e-35]"
   },
   "topology": {
-    "rmin_lower_bound": 0.6580141913,
+    "rmin_lower_bound": 0.6663919081,
     "raw_word": "321321",
     "reduced_word": "321321",
     "primitive_root": "321",
@@ -28,12 +31,12 @@
     "is_non_123": false
   },
   "linear_stability": {
-    "symplecticity_max_err": 2.386177e-26,
+    "symplecticity_max_err": 2.386178e-26,
     "mu1": "[-0.5951933350374258973699394 +/- 6.90e-26]",
     "mu2": "[1.9971999641840767770304988 +/- 7.15e-26]",
     "nu1": "[0.29809252900475012242375922 +/- 4.64e-27]",
     "nu2": "[0.0084227247081313779825596 +/- 6.95e-26]",
-    "order4_nonresonance_margin_lower": 5.2915364649e-02,
+    "order4_nonresonance_margin_lower": 5.2915364648e-02,
     "worst_resonance_vector": [0, -1]
   },
   "birkhoff_normal_form": {
